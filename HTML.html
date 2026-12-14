@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>تعليم السياقة - AMIRAL</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        html, body { 
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            background: #ffffff; 
+            overflow: hidden; 
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'Arial', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ---------------- ترويسة وتذييل الصفحة ---------------- */
+        .site-header {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+            pointer-events: none;
+            padding: 0 16px;
+        }
+
+        .site-header img {
+            max-width: 95%;
+            width: 1741px;
+            height: auto;
+            max-height: 90px;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+            filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.08));
+        }
+
+        .site-footer {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+            pointer-events: none;
+            padding: 0 16px;
+        }
+
+        .site-footer img {
+            max-width: 95%;
+            width: 1803px;
+            height: auto;
+            max-height: 80px;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+            filter: drop-shadow(0 -3px 10px rgba(0, 0, 0, 0.08));
+        }
+
+        /* ---------------- زر القائمة الرئيسية في وسط الـ Footer عند الدخول ---------------- */
+        .btn-back-home {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 45;
+            background: #ffffff;
+            color: #111827;
+            border: 1.5px solid #d1d5db;
+            border-radius: 40px;
+            padding: 8px 22px 8px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-back-home .home-icon-svg {
+            width: 17px;
+            height: 17px;
+            color: #dc2626;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-back-home:hover, .btn-back-home:focus {
+            background: #111827;
+            color: #ffffff;
+            border-color: #111827;
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .btn-back-home:hover .home-icon-svg {
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        /* ---------------- شاشة الاختيار الرئيسية ---------------- */
+        .selection-screen {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 25;
+            background: #ffffff;
+            padding: 110px 24px 90px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .selection-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96);
+        }
+
+        .selection-title {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .selection-title h1 {
+            font-size: 34px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .selection-title p {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 26px;
+            max-width: 1240px;
+            width: 100%;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        /* بطاقة الخيار (بدون ظل) */
+        .category-card {
+            flex: 1;
+            max-width: 390px;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: none !important;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* خط جمالي علوي لكل بطاقة */
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            transition: height 0.3s ease;
+        }
+
+        /* بطاقة أولوية المرور */
+        .category-card.card-priorities::before {
+            background: linear-gradient(90deg, #ca8a04, #eab308);
+        }
+        .category-card.card-priorities:hover, .category-card.card-priorities:focus-visible {
+            border-color: #fde047;
+            transform: translateY(-6px);
+            box-shadow: none !important;
+        }
+        .category-card.card-priorities:hover::before {
+            height: 7px;
+        }
+
+        /* بطاقة إشارات المرور */
+        .category-card.card-signs::before {
+            background: linear-gradient(90deg, #ea580c, #f97316);
+        }
+        .category-card.card-signs:hover, .category-card.card-signs:focus-visible {
+            border-color: #fdba74;
+            transform: translateY(-6px);
+            box-shadow: none !important;
+        }
+        .category-card.card-signs:hover::before {
+            height: 7px;
+        }
+
+        /* بطاقة الإشارات الإضافية (الأولوية والمؤقتة) */
+        .category-card.card-extra::before {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+        }
+        .category-card.card-extra:hover, .category-card.card-extra:focus-visible {
+            border-color: #fca5a5;
+            transform: translateY(-6px);
+            box-shadow: none !important;
+        }
+        .category-card.card-extra:hover::before {
+            height: 7px;
+        }
+
+        .category-card:active {
+            transform: translateY(-2px) scale(0.99);
+        }
+
+        /* حاوية الأيقونة (المربعات التي فيها الصور باللون الأزرق 92daff) */
+        .card-icon-wrapper {
+            width: 110px;
+            height: 110px;
+            border-radius: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            background: #92daff;
+            border: 1.5px solid #7eccf7;
+        }
+
+        .category-card:hover .card-icon-wrapper {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        /* تنسيق صور PNG للأيقونات */
+        .card-icon-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .category-card:hover .card-icon-img {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            flex-grow: 1;
+            max-width: 320px;
+        }
+
+        /* وسوم الميزات */
+        .card-features {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .feature-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        /* أزرار الإجراء */
+        .card-action-btn {
+            font-size: 15px;
+            font-weight: 700;
+            padding: 13px 28px;
+            border-radius: 14px;
+            border: none;
+            width: 100%;
+            transition: all 0.25s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .card-priorities .card-action-btn {
+            background: #111827;
+        }
+        .category-card.card-priorities:hover .card-action-btn {
+            background: linear-gradient(135deg, #ca8a04, #a16207);
+        }
+
+        .card-signs .card-action-btn {
+            background: #111827;
+        }
+        .category-card.card-signs:hover .card-action-btn {
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+        }
+
+        .card-extra .card-action-btn {
+            background: #111827;
+        }
+        .category-card.card-extra:hover .card-action-btn {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+
+        .card-action-btn .arrow-svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.25s ease;
+        }
+        .category-card:hover .card-action-btn .arrow-svg {
+            transform: translateX(-4px);
+        }
+
+        /* ---------------- عارض الصور والتمرير (Carousel) ---------------- */
+        .aperture-carousel { 
+            position: absolute; 
+            inset: 0;
+            width: 100vw; 
+            height: 100vh; 
+            height: 100dvh; 
+            background: #ffffff; 
+            cursor: pointer; 
+            overflow: hidden;
+            touch-action: pan-y pinch-zoom;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .aperture-carousel.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #ffffff;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            background: #ffffff;
+            pointer-events: none;
+            display: block;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        /* عدسة مؤشر الفأرة التفاعلية */
+        .cursor-lens {
+            position: absolute;
+            width: 76px;
+            height: 76px;
+            margin: -38px 0 0 -38px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 0, 0, 0.15);
+            background: rgba(20, 20, 25, 0.8);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease, transform 0.04s linear;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .cursor-lens .arrow-icon {
+            font-size: 16px;
+            margin-bottom: 2px;
+            line-height: 1;
+        }
+
+        /* استجابة الشاشات المتوسطة وقصيرة الارتفاع (لابتوب / أجهزة لوحية) */
+        @media (max-width: 1024px) {
+            .cards-container {
+                gap: 18px;
+                max-width: 960px;
+            }
+            .category-card {
+                padding: 24px 18px;
+            }
+            .card-title {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-height: 760px) and (min-width: 769px) {
+            .selection-screen {
+                padding: 96px 20px 76px;
+            }
+            .selection-title {
+                margin-bottom: 18px;
+            }
+            .selection-title h1 {
+                font-size: 28px;
+            }
+            .category-card {
+                padding: 22px 20px;
+            }
+            .card-icon-wrapper {
+                width: 92px;
+                height: 92px;
+                margin-bottom: 14px;
+            }
+            .card-icon-img {
+                width: 68px;
+                height: 68px;
+            }
+            .card-title {
+                font-size: 22px;
+                margin-bottom: 8px;
+            }
+            .card-desc {
+                margin-bottom: 16px;
+            }
+            .card-features {
+                margin-bottom: 16px;
+            }
+        }
+
+        /* استجابة الشاشات الصغيرة والجوال */
+        @media (max-width: 768px) {
+            .selection-screen {
+                justify-content: flex-start;
+                padding: 78px 16px 75px;
+                overflow-y: auto;
+            }
+            .selection-title h1 {
+                font-size: 24px;
+            }
+            .selection-title p {
+                font-size: 13px;
+            }
+            .cards-container {
+                flex-direction: column;
+                gap: 16px;
+                max-width: 380px;
+            }
+            .category-card {
+                padding: 22px 18px;
+            }
+            .card-icon-wrapper {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 14px;
+            }
+            .card-icon-img {
+                width: 56px;
+                height: 56px;
+            }
+            .card-title {
+                font-size: 21px;
+            }
+            .card-desc {
+                font-size: 13px;
+                margin-bottom: 16px;
+            }
+            .site-header { top: 6px; padding: 0 8px; }
+            .site-header img { max-height: 52px; }
+            .site-footer { bottom: 6px; padding: 0 8px; }
+            .site-footer img { max-height: 45px; }
+            .btn-back-home { 
+                bottom: 12px; 
+                padding: 6px 14px 6px 12px; 
+                font-size: 11px; 
+            }
+        }
+
+        @media (hover: none) or (pointer: coarse) {
+            .cursor-lens {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ترويسة الرأس -->
+    <header class="site-header" id="site-header">
+        <img src="assets/header.png" alt="Header - إشارات المرور">
+    </header>
+
+    <!-- زر القائمة الرئيسية في وسط الفوتر عند الدخول لاختبار معين -->
+    <button class="btn-back-home" id="btn-back-home" aria-label="العودة لاختيار قسم آخر">
+        <svg class="home-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>القائمة الرئيسية</span>
+    </button>
+
+    <!-- شاشة الاختيار بين البطاقات الثلاثة -->
+    <div class="selection-screen" id="selection-screen">
+        <div class="selection-title">
+            <h1>اختر نوع الاختبار</h1>
+            <p>حدد القسم الذي ترغب في مراجعته والتدرب على اختباراته</p>
+        </div>
+
+        <div class="cards-container">
+            <!-- البطاقة الأولى: أولوية المرور (تم قلب المكان لتصبح الأولى باليمين) -->
+            <div class="category-card card-priorities" id="card-priorities" tabindex="0" role="button" aria-label="اختبارات أولوية المرور">
+                <div class="card-icon-wrapper">
+                    <img src="assets/icons/8030300.png" alt="أولوية المرور" class="card-icon-img">
+                </div>
+
+                <h2 class="card-title">أولوية المرور</h2>
+                <p class="card-desc">دراسة وتحليل مفترقات الطرق، حق الأسبقية، أولوية اليمين، والتعامل مع إشارات المرور والشرطي.</p>
+                
+                <div class="card-features">
+                    <span class="feature-tag">حق الأسبقية</span>
+                    <span class="feature-tag">أولوية اليمين</span>
+                    <span class="feature-tag">المفترقات</span>
+                    <span class="feature-tag">الشرطي</span>
+                </div>
+
+                <button class="card-action-btn">
+                    <span>بدء الاختبارات</span>
+                    <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- البطاقة الثانية: إشارات المرور (تم قلب المكان لتصبح الثانية باليسار) -->
+            <div class="category-card card-signs" id="card-signs" tabindex="0" role="button" aria-label="اختبارات إشارات المرور">
+                <div class="card-icon-wrapper">
+                    <img src="assets/icons/traffice_cone_3.png" alt="إشارات المرور" class="card-icon-img">
+                </div>
+
+                <h2 class="card-title">إشارات المرور</h2>
+                <p class="card-desc">تدريب شامل ومكثف على جميع علامات وإشارات قانون المرور، معانيها وقواعد الامتثال لها.</p>
+                
+                <div class="card-features">
+                    <span class="feature-tag">الخطر</span>
+                    <span class="feature-tag">المنع</span>
+                    <span class="feature-tag">الإجبار</span>
+                    <span class="feature-tag">الإرشاد</span>
+                </div>
+
+                <button class="card-action-btn">
+                    <span>بدء الاختبارات</span>
+                    <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- البطاقة الثالثة: إشارات الأولوية والمؤقتة (6 صور بالترتيب) -->
+            <div class="category-card card-extra" id="card-extra" tabindex="0" role="button" aria-label="إشارات الأولوية والمؤقتة">
+                <div class="card-icon-wrapper">
+                    <img src="assets/icons/extra_signs.png" alt="إشارات الأولوية والمؤقتة" class="card-icon-img">
+                </div>
+
+                <h2 class="card-title">الإشارات المؤقتة والأولوية</h2>
+                <p class="card-desc">مراجعة مركزة لعلامات الأولوية، قف وترك المرور، بالإضافة إلى الإشارات المؤقتة وحواجز الأشغال.</p>
+                
+                <div class="card-features">
+                    <span class="feature-tag">الأولوية</span>
+                    <span class="feature-tag">قف</span>
+                    <span class="feature-tag">المؤقتة</span>
+                    <span class="feature-tag">الأشغال</span>
+                </div>
+
+                <button class="card-action-btn">
+                    <span>بدء العرض</span>
+                    <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- عارض الصور التفاعلي (Carousel) -->
+    <main class="aperture-carousel" id="carousel" role="region" aria-label="عرض الاختبارات">
+        <!-- طبقة الصورة الحالية -->
+        <div class="layer" id="layer-current">
+            <img id="img-current" src="" alt="TEST 1">
+        </div>
+        
+        <!-- طبقة الصورة القادمة (للحركة الدائرية) -->
+        <div class="layer" id="layer-incoming" style="opacity: 0; pointer-events: none;">
+            <img id="img-incoming" src="" alt="TEST التالي">
+        </div>
+
+        <!-- مؤشر الفأرة التفاعلي للتوجيه -->
+        <div class="cursor-lens" id="cursor-lens">
+            <span class="arrow-icon" id="lens-icon">&#10095;</span>
+            <span id="lens-text">التالي</span>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="site-footer" id="site-footer">
+        <img src="assets/footer.png" alt="Footer - AMIRAL">
+    </footer>
+
+    <script>
+        // مجموعات الصور للأقسام الثلاثة
+        const collections = {
+            signs: Array.from({ length: 20 }, (_, i) => `assets/${i + 1}.jpg`),
+            priorities: Array.from({ length: 20 }, (_, i) => `assets_exam/${i + 1}.jpg`),
+            extra: Array.from({ length: 6 }, (_, i) => `assets_extra/${i + 1}.jpg`)
+        };
+
+        const categoryTitles = {
+            signs: 'إشارات المرور',
+            priorities: 'أولوية المرور',
+            extra: 'الإشارات المؤقتة والأولوية'
+        };
+
+        function getSlideLabel(categoryKey, index) {
+            if (categoryKey === 'extra') {
+                return `${index + 1} / ${collections.extra.length}`;
+            }
+            return `TEST ${index + 1}`;
+        }
+
+        let currentCategory = null;
+        let images = [];
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        // عناصر واجهة المستخدم
+        const selectionScreen = document.getElementById('selection-screen');
+        const cardSigns = document.getElementById('card-signs');
+        const cardPriorities = document.getElementById('card-priorities');
+        const cardExtra = document.getElementById('card-extra');
+        const selectionCards = [cardPriorities, cardSigns, cardExtra];
+        const btnBackHome = document.getElementById('btn-back-home');
+        const carousel = document.getElementById('carousel');
+        const imgCurrent = document.getElementById('img-current');
+        const layerIncoming = document.getElementById('layer-incoming');
+        const imgIncoming = document.getElementById('img-incoming');
+        const lens = document.getElementById('cursor-lens');
+        const lensIcon = document.getElementById('lens-icon');
+        const lensText = document.getElementById('lens-text');
+
+        // تحميل مسبق للهيدر والفوتر والأيقونات وأول صور للسرعة
+        new Image().src = "assets/header.png";
+        new Image().src = "assets/footer.png";
+        new Image().src = "assets/icons/traffice_cone_3.png";
+        new Image().src = "assets/icons/8030300.png";
+        new Image().src = "assets/icons/extra_signs.png";
+        new Image().src = "assets/1.jpg";
+        new Image().src = "assets_exam/1.jpg";
+        new Image().src = "assets_extra/1.jpg";
+
+        function preloadCategoryImages(catImages) {
+            catImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        }
+
+        // بدء عرض فئة معينة
+        function selectCategory(categoryKey) {
+            currentCategory = categoryKey;
+            images = collections[categoryKey];
+            currentIndex = 0;
+            isAnimating = false;
+
+            preloadCategoryImages(images);
+
+            // إعداد الصورة الأولى
+            const catTitle = categoryTitles[categoryKey] || 'إشارات المرور';
+            const slideLabel = getSlideLabel(categoryKey, currentIndex);
+            imgCurrent.src = images[currentIndex];
+            imgCurrent.alt = `${catTitle} - ${slideLabel}`;
+            document.title = `${catTitle} - ${slideLabel}`;
+
+            // إخفاء شاشة الاختيار وإظهار العارض
+            selectionScreen.classList.add('hidden');
+            carousel.classList.add('active');
+            btnBackHome.style.display = 'flex';
+
+            window.location.hash = categoryKey;
+        }
+
+        // العودة لشاشة الاختيار
+        function showSelectionScreen() {
+            currentCategory = null;
+            document.title = "تعليم السياقة - AMIRAL";
+            window.location.hash = '';
+
+            carousel.classList.remove('active');
+            btnBackHome.style.display = 'none';
+            selectionScreen.classList.remove('hidden');
+        }
+
+        // أحداث النقر للبطاقات والعودة
+        cardSigns.addEventListener('click', () => selectCategory('signs'));
+        cardPriorities.addEventListener('click', () => selectCategory('priorities'));
+        cardExtra.addEventListener('click', () => selectCategory('extra'));
+        btnBackHome.addEventListener('click', showSelectionScreen);
+
+        // التنقل بالـ Hash في الرابط (يدعم المشاركة والـ Bookmark)
+        function checkHash() {
+            const h = window.location.hash.replace('#', '');
+            if (h === 'signs') {
+                selectCategory('signs');
+            } else if (h === 'priorities' || h === 'exam') {
+                selectCategory('priorities');
+            } else if (h === 'extra' || h === 'lessons') {
+                selectCategory('extra');
+            } else {
+                showSelectionScreen();
+            }
+        }
+        window.addEventListener('hashchange', checkHash);
+        window.addEventListener('DOMContentLoaded', checkHash);
+
+        // حساب نصف قطر الدائرة لتغطية الشاشة
+        function getCoverRadius(x, y, w, h) {
+            return Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+        }
+
+        // دالة الانتقال بين الصور الشاملة والمتوافقة
+        function goTo(targetIndex, clickCoords = null) {
+            if (!currentCategory || isAnimating || images.length < 2) return;
+            if (targetIndex === currentIndex) return;
+
+            isAnimating = true;
+
+            const nextIndex = (targetIndex + images.length) % images.length;
+            const rect = carousel.getBoundingClientRect();
+            
+            const x = clickCoords ? clickCoords.x : rect.width / 2;
+            const y = clickCoords ? clickCoords.y : rect.height / 2;
+            const maxRadius = getCoverRadius(x, y, rect.width, rect.height);
+
+            const incomingLabel = getSlideLabel(currentCategory, nextIndex);
+            imgIncoming.src = images[nextIndex];
+            imgIncoming.alt = incomingLabel;
+            layerIncoming.style.opacity = '1';
+
+            let currentAnim = null;
+            let zoomAnim = null;
+
+            let finished = false;
+            function finishTransition() {
+                if (finished) return;
+                finished = true;
+
+                currentIndex = nextIndex;
+                const catTitle = categoryTitles[currentCategory] || 'إشارات المرور';
+                const currentLabel = getSlideLabel(currentCategory, currentIndex);
+                imgCurrent.src = images[currentIndex];
+                imgCurrent.alt = `${catTitle} - ${currentLabel}`;
+                document.title = `${catTitle} - ${currentLabel}`;
+
+                layerIncoming.style.opacity = '0';
+                layerIncoming.style.clipPath = 'none';
+                layerIncoming.style.webkitClipPath = 'none';
+
+                if (currentAnim) {
+                    try { currentAnim.cancel(); } catch (e) {}
+                }
+                if (zoomAnim) {
+                    try { zoomAnim.cancel(); } catch (e) {}
+                }
+
+                isAnimating = false;
+            }
+
+            const safetyTimeout = setTimeout(finishTransition, 950);
+
+            let animatedViaWaapi = false;
+            if (typeof layerIncoming.animate === 'function') {
+                try {
+                    currentAnim = layerIncoming.animate([
+                        { 
+                            clipPath: `circle(0px at ${x}px ${y}px)`,
+                            webkitClipPath: `circle(0px at ${x}px ${y}px)`
+                        },
+                        { 
+                            clipPath: `circle(${maxRadius}px at ${x}px ${y}px)`,
+                            webkitClipPath: `circle(${maxRadius}px at ${x}px ${y}px)`
+                        }
+                    ], {
+                        duration: 750,
+                        easing: 'cubic-bezier(.65, 0, .25, 1)',
+                        fill: 'both'
+                    });
+
+                    zoomAnim = imgIncoming.animate([
+                        { transform: 'scale(1.1)' },
+                        { transform: 'scale(1)' }
+                    ], {
+                        duration: 850,
+                        easing: 'cubic-bezier(.2, .7, .2, 1)',
+                        fill: 'both'
+                    });
+
+                    currentAnim.onfinish = () => {
+                        clearTimeout(safetyTimeout);
+                        finishTransition();
+                    };
+
+                    currentAnim.onerror = () => {
+                        clearTimeout(safetyTimeout);
+                        finishTransition();
+                    };
+
+                    animatedViaWaapi = true;
+                } catch (err) {
+                    animatedViaWaapi = false;
+                }
+            }
+
+            if (!animatedViaWaapi) {
+                layerIncoming.style.transition = 'opacity 0.4s ease-in-out';
+                layerIncoming.style.opacity = '1';
+                setTimeout(() => {
+                    clearTimeout(safetyTimeout);
+                    layerIncoming.style.transition = '';
+                    finishTransition();
+                }, 420);
+            }
+        }
+
+        function goNext(coords = null) { goTo(currentIndex + 1, coords); }
+        function goPrev(coords = null) { goTo(currentIndex - 1, coords); }
+
+        // حركة مؤشر الفأرة (العدسة)
+        carousel.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const rect = carousel.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            lens.style.transform = `translate(${x}px, ${y}px)`;
+            lens.style.opacity = '1';
+
+            if (x > rect.width / 2) {
+                lensIcon.innerHTML = '&#10095;';
+                lensText.textContent = "التالي";
+            } else {
+                lensIcon.innerHTML = '&#10094;';
+                lensText.textContent = "السابق";
+            }
+        });
+
+        carousel.addEventListener('pointerleave', () => {
+            lens.style.opacity = '0';
+        });
+
+        // النقر على الشاشة للتنقل
+        carousel.addEventListener('click', (e) => {
+            if (e.target.closest('#btn-back-home')) return;
+
+            const rect = carousel.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (x > rect.width / 2) {
+                goNext({ x, y });
+            } else {
+                goPrev({ x, y });
+            }
+        });
+
+        // التمرير بعجلة الفأرة والتراك باد
+        let wheelCooldown = false;
+        window.addEventListener('wheel', (e) => {
+            if (!currentCategory || wheelCooldown || isAnimating) return;
+            if (Math.abs(e.deltaY) > 15 || Math.abs(e.deltaX) > 15) {
+                wheelCooldown = true;
+                setTimeout(() => { wheelCooldown = false; }, 320);
+
+                if (e.deltaY > 0 || e.deltaX < -15) {
+                    goNext();
+                } else if (e.deltaY < 0 || e.deltaX > 15) {
+                    goPrev();
+                }
+            }
+        }, { passive: true });
+
+        // لوحة المفاتيح وريموت التلفاز الذكي
+        window.addEventListener('keydown', (e) => {
+            // إذا كنا في شاشة الاختيار
+            if (!currentCategory) {
+                const focusedIdx = selectionCards.indexOf(document.activeElement);
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                    const nextIdx = focusedIdx === -1 ? 0 : (focusedIdx + 1) % selectionCards.length;
+                    selectionCards[nextIdx].focus();
+                } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                    const prevIdx = focusedIdx === -1 ? 0 : (focusedIdx - 1 + selectionCards.length) % selectionCards.length;
+                    selectionCards[prevIdx].focus();
+                } else if (e.key === 'Enter') {
+                    if (document.activeElement === cardSigns) {
+                        selectCategory('signs');
+                    } else if (document.activeElement === cardExtra) {
+                        selectCategory('extra');
+                    } else {
+                        selectCategory('priorities');
+                    }
+                }
+                return;
+            }
+
+            // إذا كنا في عارض الصور
+            const nextKeys = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter', 'MediaTrackNext', 'MediaFastForward', 'ChannelDown'];
+            const prevKeys = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace', 'MediaTrackPrevious', 'MediaRewind', 'ChannelUp'];
+
+            if (nextKeys.includes(e.key)) {
+                e.preventDefault();
+                goNext();
+            } else if (prevKeys.includes(e.key)) {
+                e.preventDefault();
+                goPrev();
+            } else if (e.key === 'Escape' || e.key === 'BrowserBack') {
+                e.preventDefault();
+                showSelectionScreen();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullScreen();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                goTo(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                goTo(images.length - 1);
+            }
+        });
+
+        // السحب اللمسي للجوال والتابلت
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartTime = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                touchStartTime = Date.now();
+            }
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+            if (e.changedTouches.length === 1) {
+                const touchEndX = e.changedTouches[0].clientX;
+                const touchEndY = e.changedTouches[0].clientY;
+                const diffX = touchEndX - touchStartX;
+                const diffY = touchEndY - touchStartY;
+                const duration = Date.now() - touchStartTime;
+
+                if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX < 0) {
+                        goNext({ x: touchEndX, y: touchEndY });
+                    } else {
+                        goPrev({ x: touchEndX, y: touchEndY });
+                    }
+                } else if (Math.abs(diffY) > 45 && duration < 600) {
+                    if (diffY < 0) {
+                        goNext({ x: touchEndX, y: touchEndY });
+                    } else {
+                        goPrev({ x: touchEndX, y: touchEndY });
+                    }
+                }
+            }
+        }, { passive: true });
+
+        // تكبير الشاشة عند النقر مرتين
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+        carousel.addEventListener('dblclick', toggleFullScreen);
+    </script>
+</body>
+</html>

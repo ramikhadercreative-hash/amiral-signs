@@ -1,0 +1,7 @@
+﻿assets_backup/
+exam/
+PDF/
+__pycache__/
+*.pyc
+check.js
+.DS_Store

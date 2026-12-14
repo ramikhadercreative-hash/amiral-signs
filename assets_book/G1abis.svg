@@ -1,0 +1,826 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1078.90 -825.70 35.30 33.90" width="352" height="339"><style>
+      .st0 {
+        stroke-width: 1px;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12, .st13, .st14, .st15, .st16, .st17, .st18, .st19, .st20, .st21, .st22, .st23, .st24, .st25, .st26, .st27, .st28, .st29, .st30, .st31, .st32, .st33, .st34, .st35, .st36, .st37, .st38, .st39, .st40, .st41, .st42, .st43, .st44, .st45, .st46, .st47, .st48, .st49, .st50, .st51, .st52, .st53, .st54, .st55, .st56, .st57, .st58, .st59, .st60, .st61, .st62, .st63, .st64, .st65, .st66, .st67, .st68, .st69, .st70, .st71, .st72, .st73, .st74, .st75, .st76, .st77, .st78, .st79, .st80, .st81, .st82, .st83, .st84 {
+        stroke-miterlimit: 10;
+      }
+
+      .st0, .st1, .st85, .st86, .st87, .st5, .st6, .st88, .st89, .st90, .st10, .st11, .st91, .st92, .st93, .st94, .st95, .st96, .st15, .st97, .st98, .st99, .st100, .st20, .st24, .st101, .st102, .st103, .st104, .st105, .st106, .st29, .st107, .st108, .st109, .st110, .st111, .st112, .st113, .st114, .st115, .st116, .st117, .st118, .st119, .st120, .st121, .st122, .st123, .st124, .st125, .st38, .st126, .st127, .st41, .st128, .st129, .st130, .st131, .st132, .st133, .st48, .st134, .st135, .st136, .st137, .st138, .st139, .st140, .st141, .st53, .st142, .st143, .st144, .st55, .st145, .st146, .st58, .st147, .st60, .st61, .st148, .st149, .st150, .st151, .st72, .st73, .st152, .st153, .st154, .st77, .st155, .st79, .st156, .st157, .st158, .st159, .st160, .st161, .st162, .st83, .st163 {
+        fill-rule: evenodd;
+      }
+
+      .st0, .st87, .st5, .st11, .st95, .st164, .st29, .st165, .st113, .st120, .st31, .st166, .st167, .st38, .st41, .st128, .st53, .st145, .st61, .st168 {
+        stroke: #fff;
+      }
+
+      .st0, .st164, .st169, .st165, .st111, .st170, .st41, .st171, .st168 {
+        fill: blue;
+      }
+
+      .st1 {
+        stroke-width: 2.2px;
+      }
+
+      .st1, .st2, .st6, .st172, .st9, .st10, .st92, .st173, .st24, .st25, .st26, .st105, .st174, .st114, .st175, .st176, .st119, .st120, .st39, .st43, .st46, .st48, .st50, .st137, .st138, .st141, .st54, .st143, .st55, .st177, .st58, .st59, .st60, .st64, .st66, .st67, .st74, .st178, .st179, .st77, .st79, .st80 {
+        fill: #fff;
+      }
+
+      .st1, .st10, .st48, .st55, .st60, .st77 {
+        stroke: #de2925;
+      }
+
+      .st2, .st6, .st39, .st43, .st66 {
+        stroke: #001430;
+      }
+
+      .st2, .st92, .st29, .st33, .st37, .st40, .st46, .st58, .st67 {
+        stroke-width: .2px;
+      }
+
+      .st85 {
+        stroke-width: .2px;
+      }
+
+      .st85, .st87, .st88, .st172, .st180, .st181, .st182, .st183, .st184, .st93, .st185, .st95, .st96, .st97, .st98, .st186, .st100, .st102, .st103, .st106, .st107, .st109, .st110, .st112, .st113, .st115, .st116, .st117, .st176, .st119, .st120, .st121, .st122, .st123, .st124, .st126, .st127, .st128, .st129, .st187, .st130, .st132, .st188, .st137, .st138, .st139, .st140, .st141, .st189, .st142, .st143, .st144, .st145, .st146, .st147, .st149, .st190, .st191, .st153, .st154, .st155, .st192, .st156, .st157, .st193, .st160, .st161 {
+        stroke-miterlimit: 2.6;
+      }
+
+      .st85, .st88, .st181, .st182, .st184, .st97, .st98, .st99, .st186, .st100, .st24, .st107, .st109, .st110, .st112, .st115, .st116, .st117, .st121, .st123, .st126, .st127, .st187, .st130, .st132, .st188, .st138, .st139, .st140, .st141, .st189, .st142, .st143, .st144, .st149, .st153, .st154, .st155, .st192, .st156, .st157, .st193, .st160, .st161 {
+        stroke: #231f20;
+      }
+
+      .st86 {
+        fill: #e7852c;
+      }
+
+      .st3, .st4, .st194, .st180, .st8, .st195, .st182, .st183, .st13, .st184, .st185, .st95, .st96, .st15, .st16, .st17, .st18, .st19, .st20, .st21, .st196, .st27, .st103, .st197, .st106, .st198, .st29, .st199, .st107, .st200, .st110, .st113, .st115, .st116, .st117, .st30, .st31, .st166, .st121, .st122, .st34, .st167, .st123, .st124, .st201, .st37, .st126, .st40, .st128, .st129, .st202, .st45, .st188, .st47, .st49, .st51, .st52, .st203, .st139, .st189, .st144, .st56, .st204, .st57, .st145, .st146, .st62, .st205, .st65, .st68, .st190, .st71, .st72, .st73, .st75, .st191, .st76, .st153, .st78, .st155, .st206, .st207, .st208, .st209, .st84 {
+        fill: none;
+      }
+
+      .st3, .st7, .st172, .st180, .st8, .st9, .st195, .st183, .st12, .st92, .st13, .st93, .st185, .st14, .st96, .st15, .st16, .st17, .st19, .st20, .st21, .st22, .st23, .st25, .st26, .st27, .st102, .st103, .st28, .st106, .st114, .st176, .st30, .st119, .st32, .st122, .st33, .st34, .st35, .st36, .st124, .st40, .st129, .st42, .st44, .st45, .st47, .st49, .st50, .st51, .st52, .st136, .st137, .st54, .st56, .st57, .st146, .st58, .st147, .st62, .st63, .st64, .st65, .st67, .st68, .st69, .st190, .st71, .st72, .st73, .st75, .st191, .st179, .st76, .st78, .st81, .st82, .st84 {
+        stroke: #000;
+      }
+
+      .st3, .st172, .st180, .st98, .st24, .st103, .st110, .st136, .st137, .st147 {
+        stroke-width: .5px;
+      }
+
+      .st4 {
+        stroke: #fefefe;
+      }
+
+      .st4, .st190 {
+        stroke-width: 2px;
+      }
+
+      .st87 {
+        fill: #0095da;
+      }
+
+      .st87, .st181, .st102, .st120, .st122, .st127, .st141, .st189, .st149, .st155, .st192, .st157 {
+        stroke-width: .2px;
+      }
+
+      .st5 {
+        fill: #001031;
+        stroke-width: 1px;
+      }
+
+      .st6 {
+        stroke-width: 1.1px;
+      }
+
+      .st210 {
+        font-size: 4.5px;
+      }
+
+      .st210, .st211, .st212, .st213, .st214, .st215, .st216 {
+        font-family: SpaceGrotesk-SemiBold, 'Space Grotesk';
+        font-weight: 600;
+      }
+
+      .st7 {
+        stroke-width: .1px;
+      }
+
+      .st7, .st14, .st22, .st23, .st217, .st28, .st32, .st33, .st35, .st36, .st42, .st44, .st63, .st69, .st150, .st81, .st82 {
+        fill: #f9bd00;
+      }
+
+      .st88 {
+        stroke-width: .2px;
+      }
+
+      .st194 {
+        stroke-width: .3px;
+      }
+
+      .st194, .st99, .st196, .st197, .st198, .st199, .st174, .st175, .st167, .st201, .st170, .st202, .st203, .st204, .st205, .st218, .st179, .st168, .st206, .st207, .st208, .st209 {
+        stroke-linejoin: round;
+      }
+
+      .st194, .st196, .st197, .st198, .st199, .st201, .st202, .st203, .st205, .st206, .st207, .st209 {
+        stroke: #0089d0;
+      }
+
+      .st89 {
+        fill: #1c1919;
+      }
+
+      .st90 {
+        fill: #17212d;
+      }
+
+      .st181, .st99, .st104, .st219, .st136, .st157 {
+        fill: #231f20;
+      }
+
+      .st211 {
+        font-size: 10.7px;
+      }
+
+      .st212, .st220 {
+        font-size: 6.4px;
+      }
+
+      .st221 {
+        font-size: 9.9px;
+      }
+
+      .st221, .st222, .st220, .st223, .st224, .st225, .st226, .st227, .st228, .st177, .st178, .st229 {
+        font-weight: 700;
+      }
+
+      .st221, .st222, .st220, .st223, .st224, .st225, .st227, .st228, .st177, .st178, .st229 {
+        font-family: SpaceGrotesk-Bold, 'Space Grotesk';
+      }
+
+      .st9 {
+        stroke-width: .3px;
+      }
+
+      .st230 {
+        fill: #288c13;
+      }
+
+      .st195 {
+        stroke-miterlimit: 22.9;
+        stroke-width: 0px;
+      }
+
+      .st182 {
+        stroke-width: .2px;
+      }
+
+      .st10 {
+        stroke-width: 3.1px;
+      }
+
+      .st222 {
+        font-size: 8.1px;
+      }
+
+      .st231 {
+        font-size: 6.5px;
+      }
+
+      .st11, .st91, .st12, .st232, .st38 {
+        fill: red;
+      }
+
+      .st183 {
+        stroke-width: 2.5px;
+      }
+
+      .st12 {
+        stroke-width: .6px;
+      }
+
+      .st13, .st64 {
+        stroke-width: .8px;
+      }
+
+      .st184 {
+        stroke-width: .3px;
+      }
+
+      .st93, .st96, .st115, .st176, .st119, .st145, .st191 {
+        stroke-width: 1px;
+      }
+
+      .st94 {
+        fill: #fffbf5;
+      }
+
+      .st185 {
+        stroke-dasharray: 10 6;
+      }
+
+      .st185, .st124 {
+        stroke-width: 2px;
+      }
+
+      .st95 {
+        stroke-width: 2.9px;
+      }
+
+      .st14 {
+        stroke-width: .3px;
+      }
+
+      .st15 {
+        stroke-width: .6px;
+      }
+
+      .st97 {
+        stroke-width: .2px;
+      }
+
+      .st233, .st159 {
+        fill: #0e122d;
+      }
+
+      .st99 {
+        stroke-width: 0px;
+      }
+
+      .st186, .st121, .st140 {
+        stroke-width: .4px;
+      }
+
+      .st16 {
+        stroke-width: .5px;
+      }
+
+      .st17 {
+        stroke-width: .2px;
+      }
+
+      .st18 {
+        stroke-width: .6px;
+      }
+
+      .st18, .st83 {
+        stroke: red;
+      }
+
+      .st100, .st138, .st144 {
+        stroke-width: .1px;
+      }
+
+      .st234 {
+        fill: #fefdf9;
+      }
+
+      .st19 {
+        stroke-width: .2px;
+      }
+
+      .st20 {
+        stroke-width: .8px;
+      }
+
+      .st21 {
+        stroke-width: .5px;
+      }
+
+      .st164, .st165, .st166, .st171 {
+        stroke-width: .2px;
+      }
+
+      .st235 {
+        fill: #222220;
+      }
+
+      .st22 {
+        stroke-width: .8px;
+      }
+
+      .st23 {
+        stroke-width: 5px;
+      }
+
+      .st223 {
+        font-size: 3.8px;
+      }
+
+      .st196 {
+        stroke-width: .1px;
+      }
+
+      .st236 {
+        fill: #378e1e;
+      }
+
+      .st101, .st237 {
+        fill: #fefefe;
+      }
+
+      .st25 {
+        stroke-width: 1px;
+      }
+
+      .st27 {
+        stroke-width: .2px;
+      }
+
+      .st213 {
+        font-size: 5.1px;
+      }
+
+      .st197 {
+        stroke-width: .3px;
+      }
+
+      .st214 {
+        font-size: 13.4px;
+      }
+
+      .st28, .st34 {
+        stroke-width: 1.7px;
+      }
+
+      .st106, .st113, .st57 {
+        stroke-width: 4px;
+      }
+
+      .st238 {
+        fill: #063;
+      }
+
+      .st198 {
+        stroke-width: 0px;
+      }
+
+      .st199 {
+        stroke-width: .5px;
+      }
+
+      .st107 {
+        stroke-width: .3px;
+      }
+
+      .st108, .st61, .st239 {
+        fill: #de2925;
+      }
+
+      .st174 {
+        opacity: .3;
+      }
+
+      .st174, .st165 {
+        isolation: isolate;
+      }
+
+      .st174, .st175, .st170, .st204, .st171, .st74, .st208 {
+        stroke: blue;
+      }
+
+      .st174, .st175, .st170, .st204, .st218, .st179, .st168, .st208 {
+        stroke-linecap: round;
+      }
+
+      .st174, .st175, .st170, .st204, .st168 {
+        stroke-width: .1px;
+      }
+
+      .st109 {
+        stroke-width: .2px;
+      }
+
+      .st165 {
+        opacity: 1;
+      }
+
+      .st112, .st126, .st187 {
+        stroke-width: 0px;
+      }
+
+      .st112, .st127, .st130, .st140, .st156, .st161, .st162 {
+        fill: #ff0;
+      }
+
+      .st224 {
+        font-size: 3px;
+      }
+
+      .st240 {
+        fill: #df2028;
+      }
+
+      .st114 {
+        stroke-width: 0px;
+      }
+
+      .st116, .st132, .st143 {
+        stroke-width: .4px;
+      }
+
+      .st225 {
+        font-size: 5.1px;
+      }
+
+      .st241 {
+        fill: #e2e2e2;
+      }
+
+      .st242 {
+        fill: #ff1a1a;
+      }
+
+      .st117, .st130, .st193 {
+        stroke-width: .1px;
+      }
+
+      .st118 {
+        fill: #111a21;
+      }
+
+      .st30 {
+        stroke-width: .3px;
+      }
+
+      .st31 {
+        stroke-width: 0px;
+      }
+
+      .st243 {
+        fill: #ffbf0d;
+      }
+
+      .st32 {
+        stroke-width: .2px;
+      }
+
+      .st244 {
+        fill: #ff1022;
+      }
+
+      .st245 {
+        fill: #051441;
+      }
+
+      .st167, .st205 {
+        stroke-width: 0px;
+      }
+
+      .st123, .st161 {
+        stroke-width: .1px;
+      }
+
+      .st35 {
+        stroke-width: 1.9px;
+      }
+
+      .st36 {
+        stroke-width: .8px;
+      }
+
+      .st226 {
+        font-family: TheYearofTheCamel-ExtraBold, 'The Year of The Camel';
+        font-size: 31.5px;
+      }
+
+      .st201 {
+        stroke-width: 0px;
+      }
+
+      .st37, .st79 {
+        stroke: #070f45;
+      }
+
+      .st125 {
+        fill: #edf0ff;
+      }
+
+      .st38 {
+        stroke-width: .6px;
+      }
+
+      .st39 {
+        stroke-width: 1.1px;
+      }
+
+      .st128 {
+        stroke-width: 3.3px;
+      }
+
+      .st216 {
+        font-size: 5px;
+      }
+
+      .st129 {
+        stroke-width: 6px;
+      }
+
+      .st42 {
+        stroke-width: .4px;
+      }
+
+      .st228 {
+        font-size: 14px;
+      }
+
+      .st43 {
+        stroke-width: 1.1px;
+      }
+
+      .st202 {
+        stroke-width: .2px;
+      }
+
+      .st44 {
+        stroke-width: .3px;
+      }
+
+      .st45 {
+        stroke-width: .1px;
+      }
+
+      .st46 {
+        stroke: #e20011;
+      }
+
+      .st131 {
+        fill: #080305;
+      }
+
+      .st133, .st246, .st83 {
+        fill: #070f45;
+      }
+
+      .st188 {
+        stroke-width: .4px;
+      }
+
+      .st47 {
+        stroke-width: .1px;
+      }
+
+      .st48, .st83 {
+        stroke-width: 3.1px;
+      }
+
+      .st49 {
+        stroke-width: .5px;
+      }
+
+      .st134 {
+        fill: #d40000;
+      }
+
+      .st247 {
+        fill: #fcfeff;
+      }
+
+      .st248 {
+        fill: #2b2b2b;
+      }
+
+      .st135 {
+        fill: #fffffd;
+      }
+
+      .st50 {
+        stroke-width: 1px;
+      }
+
+      .st51 {
+        stroke-width: .2px;
+      }
+
+      .st52 {
+        stroke-width: .6px;
+      }
+
+      .st136 {
+        stroke-linejoin: bevel;
+      }
+
+      .st203 {
+        stroke-width: .4px;
+      }
+
+      .st139 {
+        stroke-width: .8px;
+      }
+
+      .st249 {
+        fill: #fffdfe;
+      }
+
+      .st53 {
+        fill: #039;
+        stroke-width: 1px;
+      }
+
+      .st54, .st74 {
+        stroke-width: 2.9px;
+      }
+
+      .st250 {
+        fill: #1a1a1a;
+      }
+
+      .st142 {
+        stroke-width: .6px;
+      }
+
+      .st55 {
+        stroke-width: 3px;
+      }
+
+      .st56 {
+        stroke-width: .6px;
+      }
+
+      .st177 {
+        font-size: 8.5px;
+      }
+
+      .st146 {
+        stroke-width: 2.8px;
+      }
+
+      .st59 {
+        stroke: #001031;
+      }
+
+      .st60 {
+        stroke-width: 1.9px;
+      }
+
+      .st61 {
+        stroke-width: 1px;
+      }
+
+      .st62 {
+        stroke-width: .3px;
+      }
+
+      .st63 {
+        stroke-width: .2px;
+      }
+
+      .st251 {
+        fill: #ad958f;
+      }
+
+      .st65 {
+        stroke-width: .9px;
+      }
+
+      .st218 {
+        fill: #ea190e;
+        stroke: #ea190e;
+        stroke-width: 0px;
+      }
+
+      .st66 {
+        stroke-width: .2px;
+      }
+
+      .st68 {
+        stroke-width: .7px;
+      }
+
+      .st69 {
+        stroke-width: 1.9px;
+      }
+
+      .st70 {
+        fill: #e7d559;
+        stroke: #262626;
+        stroke-width: .5px;
+      }
+
+      .st71 {
+        stroke-dasharray: 2.9 2.9;
+      }
+
+      .st151 {
+        fill: #b1b6c1;
+      }
+
+      .st72, .st76 {
+        stroke-width: .8px;
+      }
+
+      .st73 {
+        stroke-width: 1.7px;
+      }
+
+      .st178 {
+        font-size: 9.4px;
+      }
+
+      .st75 {
+        stroke-width: .2px;
+      }
+
+      .st229 {
+        font-size: 2.3px;
+      }
+
+      .st179 {
+        stroke-width: 0px;
+      }
+
+      .st152 {
+        fill: #093;
+      }
+
+      .st153, .st156 {
+        stroke-width: .4px;
+      }
+
+      .st154 {
+        stroke-width: .2px;
+      }
+
+      .st77 {
+        stroke-width: .8px;
+      }
+
+      .st78 {
+        stroke-width: 1px;
+      }
+
+      .st252 {
+        fill: #97a0a6;
+      }
+
+      .st158 {
+        fill: #007bc6;
+      }
+
+      .st206 {
+        stroke-width: .5px;
+      }
+
+      .st160 {
+        stroke-width: .2px;
+      }
+
+      .st80 {
+        stroke: #ff0013;
+        stroke-width: 1.5px;
+      }
+
+      .st81 {
+        stroke-width: .2px;
+      }
+
+      .st207 {
+        stroke-width: .2px;
+      }
+
+      .st208 {
+        stroke-dasharray: 1.8;
+        stroke-width: .5px;
+      }
+
+      .st163 {
+        fill: #7e1d0e;
+      }
+
+      .st209 {
+        stroke-width: .2px;
+      }
+
+      .st84 {
+        stroke-width: 6.6px;
+      }
+    </style><rect x="-1078.9" y="-825.7" width="35.299999999999955" height="33.90000000000009" fill="#ffffff" /><g>
+    <rect class="st252" x="-1075.9" y="-813.8" width="29.3" height="19" rx="-508.6" ry="-508.6" />
+    <g>
+      <rect class="st234" x="-1063" y="-817.7" width="3.4" height="26.8" transform="translate(-1281.4 509) rotate(62.4)" />
+      <rect class="st242" x="-1052" y="-811" width="3.4" height="2.1" transform="translate(-1280.6 496.2) rotate(62.4)" />
+      <rect class="st242" x="-1055.3" y="-809.3" width="3.4" height="2.1" transform="translate(-1280.8 500) rotate(62.4)" />
+      <rect class="st242" x="-1058.5" y="-807.7" width="3.4" height="2.1" transform="translate(-1281.1 503.8) rotate(62.4)" />
+      <rect class="st242" x="-1061.7" y="-806" width="3.4" height="2.1" transform="translate(-1281.3 507.5) rotate(62.4)" />
+      <rect class="st242" x="-1064.9" y="-804.3" width="3.4" height="2.1" transform="translate(-1281.5 511.3) rotate(62.4)" />
+      <rect class="st242" x="-1068.1" y="-802.6" width="3.4" height="2.1" transform="translate(-1281.8 515) rotate(62.4)" />
+      <rect class="st242" x="-1071.4" y="-800.9" width="3.4" height="2.1" transform="translate(-1282 518.8) rotate(62.4)" />
+      <rect class="st242" x="-1074.2" y="-799" width="3.4" height="1.3" transform="translate(-1282.2 522.1) rotate(62.4)" />
+    </g>
+    <g>
+      <rect class="st234" x="-1063" y="-817.7" width="3.4" height="26.8" transform="translate(-2266.1 -237.3) rotate(117.6)" />
+      <rect class="st242" x="-1073.9" y="-811.1" width="3.4" height="2.1" transform="translate(-2287.2 -236) rotate(117.6)" />
+      <rect class="st242" x="-1070.7" y="-809.4" width="3.4" height="2.1" transform="translate(-2281 -236.4) rotate(117.6)" />
+      <rect class="st242" x="-1067.4" y="-807.7" width="3.4" height="2.1" transform="translate(-2274.8 -236.8) rotate(117.6)" />
+      <rect class="st242" x="-1064.2" y="-806" width="3.4" height="2.1" transform="translate(-2268.6 -237.2) rotate(117.6)" />
+      <rect class="st242" x="-1061" y="-804.4" width="3.4" height="2.1" transform="translate(-2262.3 -237.6) rotate(117.6)" />
+      <rect class="st242" x="-1057.8" y="-802.7" width="3.4" height="2.1" transform="translate(-2256.1 -237.9) rotate(117.6)" />
+      <rect class="st242" x="-1054.6" y="-801" width="3.4" height="2.1" transform="translate(-2249.9 -238.3) rotate(117.6)" />
+      <rect class="st242" x="-1051.7" y="-799.1" width="3.4" height="1.3" transform="translate(-2244.4 -238.7) rotate(117.6)" />
+    </g>
+    <g>
+      <circle class="st252" cx="-1061.3" cy="-818.2" r="4.5" />
+      <circle class="st242" cx="-1061.3" cy="-818.2" r="2.9" />
+    </g>
+  </g>
+  </svg>
