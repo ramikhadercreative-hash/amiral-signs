@@ -694,5 +694,575 @@
   "file": "assets_book/C208.png",
   "ar": "نهاية الطريق السيّار",
   "fr": "Fin d'autoroute"
+ },
+ {
+  "code": "B6a1",
+  "file": "assets_book/106.svg",
+  "ar": "ممنوع التوقف",
+  "fr": "Stationnement interdit"
+ },
+ {
+  "code": "A7-1",
+  "file": "assets_book/107.svg",
+  "ar": "معبر سكة حديد — خط كهربائي",
+  "fr": "Passage à niveau électrifié"
+ },
+ {
+  "code": "G1bis",
+  "file": "assets_book/108.svg",
+  "ar": "معبر سكة حديد بأضواء حمراء",
+  "fr": "Croix + feu rouge"
+ },
+ {
+  "code": "G1abis",
+  "file": "assets_book/109.svg",
+  "ar": "معبر سكة حديد مزدوج بأضواء حمراء",
+  "fr": "Double croix + feu rouge"
+ },
+ {
+  "code": "G1",
+  "file": "assets_book/110.svg",
+  "ar": "معبر سكة حديد بحاجز — STOP",
+  "fr": "Croix de Saint-André + STOP"
+ },
+ {
+  "code": "G1a",
+  "file": "assets_book/111.svg",
+  "ar": "معبر سكة حديد بحاجزين — STOP",
+  "fr": "Double croix + STOP"
+ },
+ {
+  "code": "A1a-300m",
+  "file": "assets_book/112.svg",
+  "ar": "منعطف يمين على بعد 300م",
+  "fr": "Virage à droite à 300 m"
+ },
+ {
+  "code": "A1c-1500m",
+  "file": "assets_book/113.svg",
+  "ar": "منعطفات على مسافة 1500م",
+  "fr": "Succession de virages sur 1500 m"
+ },
+ {
+  "code": "A2-veh",
+  "file": "assets_book/114.svg",
+  "ar": "مطب — تنبيه للمركبات المنخفضة",
+  "fr": "Dos d'âne - véhicules surbaissés"
+ },
+ {
+  "code": "A4-1",
+  "file": "assets_book/115.svg",
+  "ar": "طريق زلق — جليد متكرر",
+  "fr": "Chaussée glissante - verglas fréquent"
+ },
+ {
+  "code": "A4-2",
+  "file": "assets_book/116.svg",
+  "ar": "طريق زلق — وحل",
+  "fr": "Chaussée glissante - boue"
+ },
+ {
+  "code": "A4-3",
+  "file": "assets_book/117.svg",
+  "ar": "طريق زلق — محجر",
+  "fr": "Chaussée glissante - carrière"
+ },
+ {
+  "code": "A14-1",
+  "file": "assets_book/118.svg",
+  "ar": "خطر آخر — موقف حافلات",
+  "fr": "Autres dangers - arrêt d'autocar"
+ },
+ {
+  "code": "A14-2",
+  "file": "assets_book/119.svg",
+  "ar": "خطر — طريق مشوهة 4.5 كم",
+  "fr": "Chaussée déformée sur 4,5 km"
+ },
+ {
+  "code": "A14-3",
+  "file": "assets_book/120.svg",
+  "ar": "خطر — أشجار مائلة",
+  "fr": "Arbres inclinés"
+ },
+ {
+  "code": "A19-500m",
+  "file": "assets_book/121.svg",
+  "ar": "تساقط صخور على 500م",
+  "fr": "Chute de pierres sur 500 m"
+ },
+ {
+  "code": "A18-150m",
+  "file": "assets_book/122.svg",
+  "ar": "اتجاهان على بعد 150م",
+  "fr": "Circulation dans les deux sens à 150 m"
+ },
+ {
+  "code": "A17-2",
+  "file": "assets_book/123.svg",
+  "ar": "إشارات ضوئية",
+  "fr": "Signaux lumineux"
+ },
+ {
+  "code": "B1-sauf",
+  "file": "assets_book/124.svg",
+  "ar": "ممنوع المرور إلا للسكان",
+  "fr": "Sens interdit sauf riverains"
+ },
+ {
+  "code": "B2a-truck",
+  "file": "assets_book/125.svg",
+  "ar": "ممنوع الانعطاف إلى اليسار — للشاحنات",
+  "fr": "Tourner à gauche interdit (camions)"
+ },
+ {
+  "code": "B2b-55t",
+  "file": "assets_book/126.svg",
+  "ar": "ممنوع الانعطاف إلى اليمين لأكثر من 5.5 طن",
+  "fr": "Tourner à droite interdit (plus de 5,5 t)"
+ },
+ {
+  "code": "B3-150m",
+  "file": "assets_book/127.svg",
+  "ar": "ممنوع التجاوز على 150م",
+  "fr": "Dépassement interdit sur 150 m"
+ },
+ {
+  "code": "B3-1500m",
+  "file": "assets_book/128.svg",
+  "ar": "ممنوع التجاوز على 1500م",
+  "fr": "Dépassement interdit sur 1500 m"
+ },
+ {
+  "code": "B3-rappel",
+  "file": "assets_book/129.svg",
+  "ar": "ممنوع التجاوز — تذكير",
+  "fr": "Dépassement interdit - rappel"
+ },
+ {
+  "code": "B14-3",
+  "file": "assets_book/130.svg",
+  "ar": "سرعة 50 — تذكير",
+  "fr": "Limitation 50 - rappel"
+ },
+ {
+  "code": "B14-2",
+  "file": "assets_book/131.svg",
+  "ar": "سرعة 50 على مسافة 300م",
+  "fr": "Limitation 50 sur 300 m"
+ },
+ {
+  "code": "B14-1",
+  "file": "assets_book/132.svg",
+  "ar": "سرعة 50 على بعد 300م",
+  "fr": "Limitation 50 à 300 m"
+ },
+ {
+  "code": "B14-6",
+  "file": "assets_book/133.svg",
+  "ar": "سرعة 45 للمركبات الثقيلة (3.5 طن)",
+  "fr": "Limitation 45 (3,5 t)"
+ },
+ {
+  "code": "B14-5",
+  "file": "assets_book/134.svg",
+  "ar": "سرعة 50 للدراجات النارية",
+  "fr": "Limitation 50 (motos)"
+ },
+ {
+  "code": "B14-4",
+  "file": "assets_book/135.svg",
+  "ar": "سرعة 60 للسيارات",
+  "fr": "Limitation 60 (voitures)"
+ },
+ {
+  "code": "B14-9",
+  "file": "assets_book/136.svg",
+  "ar": "سرعة 80 — السهم للأسفل",
+  "fr": "Limitation 80"
+ },
+ {
+  "code": "B14-8",
+  "file": "assets_book/137.svg",
+  "ar": "سرعة 80 للحافلات",
+  "fr": "Limitation 80 (autocars)"
+ },
+ {
+  "code": "B14-7",
+  "file": "assets_book/138.svg",
+  "ar": "سرعة 60 في المطر",
+  "fr": "Limitation 60 par temps de pluie"
+ },
+ {
+  "code": "B17-1",
+  "file": "assets_book/139.svg",
+  "ar": "مسافة أمان 70م",
+  "fr": "Distance minimale 70 m"
+ },
+ {
+  "code": "B17-2",
+  "file": "assets_book/140.svg",
+  "ar": "مسافة أمان 70م — مواد خطيرة",
+  "fr": "Distance minimale 70 m - matières dangereuses"
+ },
+ {
+  "code": "B18a-sauf",
+  "file": "assets_book/141.svg",
+  "ar": "مواد خطيرة إلا للتوصيل",
+  "fr": "Matières dangereuses sauf livraisons"
+ },
+ {
+  "code": "B6a-horaires",
+  "file": "assets_book/142.svg",
+  "ar": "ممنوع التوقف من 10 إلى 18",
+  "fr": "Interdit de 10 h à 18 h"
+ },
+ {
+  "code": "B6a3",
+  "file": "assets_book/143.svg",
+  "ar": "ممنوع التوقف من 16 إلى نهاية الشهر",
+  "fr": "Stationnement interdit du 16 à la fin du mois"
+ },
+ {
+  "code": "B6a-samedi",
+  "file": "assets_book/144.svg",
+  "ar": "ممنوع التوقف يوم السبت",
+  "fr": "Interdit le samedi"
+ },
+ {
+  "code": "B6a-truck",
+  "file": "assets_book/145.svg",
+  "ar": "ممنوع التوقف للشاحنات",
+  "fr": "Interdiction de stationner aux camions"
+ },
+ {
+  "code": "B6a-up",
+  "file": "assets_book/146.svg",
+  "ar": "ممنوع التوقف — السهم للأعلى",
+  "fr": "Stationnement interdit (sens)"
+ },
+ {
+  "code": "B6a-50up",
+  "file": "assets_book/147.svg",
+  "ar": "ممنوع التوقف على 50م",
+  "fr": "Stationnement interdit sur 50 m"
+ },
+ {
+  "code": "B6a-down",
+  "file": "assets_book/148.svg",
+  "ar": "ممنوع التوقف — السهم للأسفل",
+  "fr": "Stationnement interdit (sens)"
+ },
+ {
+  "code": "B6a-updown",
+  "file": "assets_book/149.svg",
+  "ar": "ممنوع التوقف من الجهتين",
+  "fr": "Stationnement interdit bilatéral"
+ },
+ {
+  "code": "B6a-75updown",
+  "file": "assets_book/150.svg",
+  "ar": "ممنوع التوقف على 75م",
+  "fr": "Stationnement interdit sur 75 m"
+ },
+ {
+  "code": "B6a-left",
+  "file": "assets_book/151.svg",
+  "ar": "ممنوع التوقف يسار الإشارة",
+  "fr": "Stationnement interdit à gauche"
+ },
+ {
+  "code": "B6a-leftright",
+  "file": "assets_book/152.svg",
+  "ar": "ممنوع التوقف من الجهتين",
+  "fr": "Stationnement interdit des deux côtés"
+ },
+ {
+  "code": "B6a-right",
+  "file": "assets_book/153.svg",
+  "ar": "ممنوع التوقف يمين الإشارة",
+  "fr": "Stationnement interdit à droite"
+ },
+ {
+  "code": "B6a-30mleft",
+  "file": "assets_book/154.svg",
+  "ar": "ممنوع التوقف على 30م يسار",
+  "fr": "Interdit sur 30 m à gauche"
+ },
+ {
+  "code": "B6a-70-30",
+  "file": "assets_book/155.svg",
+  "ar": "ممنوع التوقف من 70م إلى 30م",
+  "fr": "Interdit de 70 m à 30 m"
+ },
+ {
+  "code": "B6a-50mright",
+  "file": "assets_book/156.svg",
+  "ar": "ممنوع التوقف على 50م يمين",
+  "fr": "Interdit sur 50 m à droite"
+ },
+ {
+  "code": "B6b1",
+  "file": "assets_book/157.svg",
+  "ar": "ممنوع التوقف (لوحة مربعة)",
+  "fr": "Interdiction de stationner (panneau carré)"
+ },
+ {
+  "code": "B34",
+  "file": "assets_book/158.svg",
+  "ar": "نهاية منع التجاوز",
+  "fr": "Fin d'interdiction de dépasser"
+ },
+ {
+  "code": "B34a",
+  "file": "assets_book/159.svg",
+  "ar": "نهاية منع تجاوز الشاحنات",
+  "fr": "Fin d'interdiction de dépasser (poids lourds)"
+ },
+ {
+  "code": "B31",
+  "file": "assets_book/160.svg",
+  "ar": "نهاية كل المنع",
+  "fr": "Fin de toutes les interdictions"
+ },
+ {
+  "code": "B35",
+  "file": "assets_book/161.svg",
+  "ar": "نهاية منع المنبّه",
+  "fr": "Fin d'interdiction du klaxon"
+ },
+ {
+  "code": "B39",
+  "file": "assets_book/162.svg",
+  "ar": "نهاية منع المتزلجين",
+  "fr": "Fin d'interdiction aux skieurs"
+ },
+ {
+  "code": "B27",
+  "file": "assets_book/163.svg",
+  "ar": "موقف توقف الحافلات",
+  "fr": "Arrêt d'autobus"
+ },
+ {
+  "code": "B27-2",
+  "file": "assets_book/164.svg",
+  "ar": "موقف حافلات من 9 إلى 20",
+  "fr": "Arrêt d'autobus de 9 h à 20 h"
+ },
+ {
+  "code": "C18",
+  "file": "assets_book/165.svg",
+  "ar": "الأولوية في اتجاه المرور",
+  "fr": "Priorité par rapport à la circulation venant en sens inverse"
+ },
+ {
+  "code": "C21a",
+  "file": "assets_book/166.svg",
+  "ar": "مسارات إجبارية — إلى الأمام",
+  "fr": "Voies obligatoires"
+ },
+ {
+  "code": "C22",
+  "file": "assets_book/167.svg",
+  "ar": "نهاية الاتجاه الإجباري",
+  "fr": "Fin du sens obligatoire"
+ },
+ {
+  "code": "C21b1",
+  "file": "assets_book/168.svg",
+  "ar": "اتجاهات المسارات الإجبارية",
+  "fr": "Directions obligatoires"
+ },
+ {
+  "code": "C21b2",
+  "file": "assets_book/169.svg",
+  "ar": "اتجاهات المسارات الإجبارية",
+  "fr": "Directions obligatoires"
+ },
+ {
+  "code": "CE5",
+  "file": "assets_book/170.svg",
+  "ar": "مأوى في الغابة",
+  "fr": "Abri forestier"
+ },
+ {
+  "code": "H1",
+  "file": "assets_book/171.svg",
+  "ar": "وسط المدينة",
+  "fr": "Centre-ville"
+ },
+ {
+  "code": "H2a",
+  "file": "assets_book/172.svg",
+  "ar": "مخيم على بعد 500م",
+  "fr": "Terrain de camping à 500 m"
+ },
+ {
+  "code": "H2b",
+  "file": "assets_book/173.svg",
+  "ar": "موقع كارافانات على بعد 500م",
+  "fr": "Caravaning à 500 m"
+ },
+ {
+  "code": "H2c",
+  "file": "assets_book/174.svg",
+  "ar": "مخيم وكارافانات على بعد 500م",
+  "fr": "Camping-caravaning à 500 m"
+ },
+ {
+  "code": "H2d",
+  "file": "assets_book/175.svg",
+  "ar": "بيت شباب على بعد 500م",
+  "fr": "Auberge de jeunesse à 500 m"
+ },
+ {
+  "code": "H1bis",
+  "file": "assets_book/176.svg",
+  "ar": "متحف",
+  "fr": "Musée"
+ },
+ {
+  "code": "D1",
+  "file": "assets_book/177.svg",
+  "ar": "لوحة توجيه: وهران 30 / مستغانم 58",
+  "fr": "Direction : Oran 30 / Mostaganem 58"
+ },
+ {
+  "code": "D3",
+  "file": "assets_book/178.svg",
+  "ar": "لوحة توجيه: الجلفة 25",
+  "fr": "Direction : Djelfa 25"
+ },
+ {
+  "code": "D6b",
+  "file": "assets_book/179.svg",
+  "ar": "اتجاه المطار: الجزائر",
+  "fr": "Aéroport : Alger"
+ },
+ {
+  "code": "D7",
+  "file": "assets_book/180.svg",
+  "ar": "لوحة توجيه بالمسافات: حاسي بحبح 25 / الجلفة 75",
+  "fr": "Direction avec distances : Hassi Bahbah 25 / Djelfa 75"
+ },
+ {
+  "code": "E1c",
+  "file": "assets_book/181.svg",
+  "ar": "بداية منطقة مأهولة — نوسفيلير ليه بوتلانج",
+  "fr": "Début d'agglomération : Nousseviller-lès-Puttelange"
+ },
+ {
+  "code": "E1a",
+  "file": "assets_book/182.svg",
+  "ar": "بداية منطقة مأهولة — إيبيكور (N16)",
+  "fr": "Début d'agglomération : Hébécourt (N16)"
+ },
+ {
+  "code": "E1b",
+  "file": "assets_book/183.svg",
+  "ar": "بداية منطقة مأهولة — إيبيكور (C1)",
+  "fr": "Début d'agglomération : Hébécourt (C1)"
+ },
+ {
+  "code": "E1d",
+  "file": "assets_book/184.svg",
+  "ar": "نهاية منطقة مأهولة — إيبيكور",
+  "fr": "Fin d'agglomération : Hébécourt"
+ },
+ {
+  "code": "F2",
+  "file": "assets_book/185.svg",
+  "ar": "معلم طرق D57 — موراي / سان فالييه 13",
+  "fr": "Borne de repérage D57 : Mureils / Saint-Vallier 13"
+ },
+ {
+  "code": "F2a",
+  "file": "assets_book/186.svg",
+  "ar": "معلم كيلومتري N85 — بيير شاتيل / لا مور",
+  "fr": "Repère kilométrique N85 : Pierre-Châtel / La Mure"
+ },
+ {
+  "code": "F2N7",
+  "file": "assets_book/187.svg",
+  "ar": "معلم كيلومتري N7 — تان ليرميتاج / سان رامبير",
+  "fr": "Repère kilométrique N7 : Tain-l'Hermitage / Saint-Rambert"
+ },
+ {
+  "code": "F1",
+  "file": "assets_book/188.svg",
+  "ar": "معلم كيلومتري N92 — إيزير / دروم",
+  "fr": "Borne kilométrique N92 : Isère / Drôme"
+ },
+ {
+  "code": "C211",
+  "file": "assets_book/189.svg",
+  "ar": "إقامة وفندق بعد 200م (95 كم)",
+  "fr": "Hébergement à 200 m (95 km)"
+ },
+ {
+  "code": "C212",
+  "file": "assets_book/190.svg",
+  "ar": "مقهى بعد 1000م",
+  "fr": "Débit de boissons à 1000 m"
+ },
+ {
+  "code": "C201",
+  "file": "assets_book/191.svg",
+  "ar": "موقف على الطريق السريع بعد 200م (8 كم)",
+  "fr": "Parking d'autoroute à 200 m (8 km)"
+ },
+ {
+  "code": "C208",
+  "file": "assets_book/192.svg",
+  "ar": "نهاية الطريق السيّار",
+  "fr": "Fin d'autoroute"
+ },
+ {
+  "code": "C207",
+  "file": "assets_book/193.svg",
+  "ar": "طريق سيّار — أوتوروت",
+  "fr": "Autoroute"
+ },
+ {
+  "code": "C208-2",
+  "file": "assets_book/194.svg",
+  "ar": "نهاية طريق سيار على 1000م",
+  "fr": "Fin d'autoroute à 1000 m"
+ },
+ {
+  "code": "C210",
+  "file": "assets_book/195.svg",
+  "ar": "مطعم بعد 1000م",
+  "fr": "Restaurant à 1000 m"
+ },
+ {
+  "code": "C209",
+  "file": "assets_book/196.svg",
+  "ar": "محطة وقود بعد 23 كم",
+  "fr": "Station-service à 23 km"
+ },
+ {
+  "code": "C213",
+  "file": "assets_book/197.svg",
+  "ar": "منطقة استراحة الطريق السريع — كودو",
+  "fr": "Aire d'autoroute : Coudoux"
+ },
+ {
+  "code": "J4-droite",
+  "file": "assets_book/198.svg",
+  "ar": "شيفرون منعطف — إلى اليمين",
+  "fr": "Balise de virage à droite"
+ },
+ {
+  "code": "J4-gauche",
+  "file": "assets_book/199.svg",
+  "ar": "شيفرون منعطف — إلى اليسار",
+  "fr": "Balise de virage à gauche"
+ },
+ {
+  "code": "C12",
+  "file": "assets_book/200.svg",
+  "ar": "اتجاه إجباري للمرور",
+  "fr": "Sens de circulation obligatoire"
  }
 ]

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 2500 2500">
+  <!-- Generator: Adobe Illustrator 30.0.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 123)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #fefdf9;
+      }
+
+      .st1 {
+        fill: #ff1a1a;
+      }
+
+      .st2 {
+        stroke-width: 2.9px;
+      }
+
+      .st2, .st3, .st4 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .st3 {
+        stroke-width: 10.1px;
+      }
+
+      .st4 {
+        stroke-width: 11px;
+      }
+
+      .st5 {
+        fill: #97a0a6;
+      }
+    </style>
+  </defs>
+  <g>
+    <rect class="st5" x="180.7" y="842.5" width="2180.3" height="1414.1" rx="321.1" ry="321.1"/>
+    <g>
+      <rect class="st0" x="1143.7" y="556.8" width="254.3" height="1991.7" transform="translate(2056.8 -293.5) rotate(62.4)"/>
+      <rect class="st1" x="1956.3" y="1048.7" width="254.3" height="156.9" transform="translate(2115.5 -1241.5) rotate(62.4)"/>
+      <rect class="st1" x="1716.8" y="1174.2" width="254.3" height="156.9" transform="translate(2098.2 -962) rotate(62.4)"/>
+      <rect class="st1" x="1477.2" y="1299.6" width="254.3" height="156.9" transform="translate(2080.9 -682.5) rotate(62.4)"/>
+      <rect class="st1" x="1237.6" y="1425.1" width="254.3" height="156.9" transform="translate(2063.6 -403) rotate(62.4)"/>
+      <rect class="st1" x="998.1" y="1550.5" width="254.3" height="156.9" transform="translate(2046.3 -123.6) rotate(62.4)"/>
+      <rect class="st1" x="758.5" y="1676" width="254.3" height="156.9" transform="translate(2029 155.9) rotate(62.4)"/>
+      <rect class="st1" x="518.9" y="1801.4" width="254.3" height="156.9" transform="translate(2011.7 435.4) rotate(62.4)"/>
+      <rect class="st1" x="305.2" y="1942.5" width="254.3" height="98.5" transform="translate(1996.3 684.7) rotate(62.4)"/>
+    </g>
+    <g>
+      <rect class="st0" x="1143.7" y="551.2" width="254.3" height="1991.7" transform="translate(3230.9 1138.9) rotate(117.6)"/>
+      <rect class="st1" x="331.1" y="1043.1" width="254.3" height="156.9" transform="translate(1664.4 1235.8) rotate(117.6)"/>
+      <rect class="st1" x="570.7" y="1168.5" width="254.3" height="156.9" transform="translate(2126.2 1207.3) rotate(117.6)"/>
+      <rect class="st1" x="810.2" y="1294" width="254.3" height="156.9" transform="translate(2588 1178.7) rotate(117.6)"/>
+      <rect class="st1" x="1049.8" y="1419.4" width="254.3" height="156.9" transform="translate(3049.9 1150.1) rotate(117.6)"/>
+      <rect class="st1" x="1289.4" y="1544.9" width="254.3" height="156.9" transform="translate(3511.7 1121.6) rotate(117.6)"/>
+      <rect class="st1" x="1528.9" y="1670.3" width="254.3" height="156.9" transform="translate(3973.6 1093) rotate(117.6)"/>
+      <rect class="st1" x="1768.5" y="1795.8" width="254.3" height="156.9" transform="translate(4435.4 1064.4) rotate(117.6)"/>
+      <rect class="st1" x="1982.2" y="1936.9" width="254.3" height="98.5" transform="translate(4847.4 1038.9) rotate(117.6)"/>
+    </g>
+    <g>
+      <circle class="st5" cx="1270.9" cy="514.6" r="338"/>
+      <circle class="st1" cx="1267.4" cy="516.7" r="217.8"/>
+    </g>
+  </g>
+  <circle class="st4" cx="1277.9" cy="1115.7" r="249.7"/>
+  <circle class="st3" cx="1278.3" cy="1116.4" r="229.3"/>
+  <circle class="st2" cx="1277.7" cy="1117.2" r="65.2"/>
+</svg>

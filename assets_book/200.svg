@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 2268.3 1965.5">
+  <!-- Generator: Adobe Illustrator 30.0.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 123)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #fff;
+      }
+
+      .st0, .st1, .st2 {
+        fill-rule: evenodd;
+      }
+
+      .st1 {
+        fill: blue;
+      }
+
+      .st2 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 500px;
+      }
+    </style>
+  </defs>
+  <path class="st1" d="M1141.2,77.5h851.4v1773.8h-851.4v-34.1h741.2c37.7,0,68.7-21.4,68.7-47.7V159.3c0-26.2-31-47.7-68.7-47.7h-741.2v-34.1h0ZM1141.2,1794.5h706.7c36,0,65.5-20.9,65.5-46.4V180.6c0-25.5-29.5-46.3-65.5-46.3h-706.7v1660.2ZM290,77.5h851.2v34.1H400.4c-37.8,0-68.8,21.4-68.8,47.7v1610.2c0,26.2,31,47.7,68.8,47.7h740.8v34.1H290V77.5h0ZM1141.2,134.3H434.7c-36,0-65.6,20.9-65.6,46.3v1567.4c0,25.5,29.6,46.4,65.6,46.4h706.5V134.3Z"/>
+  <polyline class="st2" points="803.9 268.8 803.9 794.7 1386.2 1377"/>
+  <polyline class="st0" points="1685.8 918.4 913.5 1657.4 1805.7 1657.4 1705.8 931.7"/>
+</svg>
