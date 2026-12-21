@@ -581,6 +581,8 @@
         }
         .arrange-dialog {
             width: min(1180px, 100%);
+            max-width: 100%;
+            min-width: 0;
             height: min(92dvh, 900px);
             background: #ffffff;
             border-radius: 22px;
@@ -595,6 +597,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            min-width: 0;
             padding: 16px 20px;
             background: linear-gradient(135deg, #003399, #1d4ed8);
             color: #ffffff;
@@ -634,6 +637,7 @@
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
+            min-width: 0;
             padding: 12px 16px;
             border-bottom: 1px solid #e2e8f0;
             background: #f8fafc;
@@ -695,6 +699,7 @@
             background: #fef2f2;
         }
         .arrange-status {
+            min-width: 0;
             padding: 8px 18px;
             font-size: 12.5px;
             font-weight: 600;
@@ -713,9 +718,65 @@
         .arrange-status .saved {
             color: #15803d;
         }
+        .arrange-jump-wrap {
+            margin-inline-start: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #334155;
+        }
+        .arrange-jump-input {
+            width: 68px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: center;
+            direction: ltr;
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        .arrange-jump-input::-webkit-outer-spin-button,
+        .arrange-jump-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .arrange-jump-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .arrange-jump-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #003399;
+            background: #ffffff;
+            color: #003399;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .arrange-jump-btn:hover {
+            background: #003399;
+            color: #ffffff;
+        }
+        .arrange-card.arrange-highlight {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+        }
         .arrange-grid {
             flex: 1;
+            min-width: 0;
             overflow-y: auto;
+            overflow-x: hidden;
             padding: 16px;
             background: #f1f5f9;
             display: grid;
@@ -755,22 +816,44 @@
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
             transform: scale(1.02);
         }
-        .arrange-index {
+        .arrange-index-input {
             position: absolute;
             top: 8px;
             right: 8px;
-            min-width: 26px;
-            height: 26px;
-            padding: 0 6px;
+            width: 48px;
+            height: 28px;
+            padding: 0 4px;
             border-radius: 10px;
+            border: 2px solid #003399;
             background: #003399;
             color: #ffffff;
+            font-family: inherit;
             font-size: 12px;
             font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1;
+            text-align: center;
+            direction: ltr;
+            z-index: 2;
+            cursor: text;
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-appearance: textfield;
+            appearance: textfield;
+            transition: all 0.15s ease;
+        }
+        .arrange-index-input::-webkit-outer-spin-button,
+        .arrange-index-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .arrange-index-input:hover {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+        .arrange-index-input:focus {
+            background: #ffffff;
+            color: #003399;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.25);
         }
         .arrange-thumb {
             width: 100%;
@@ -1072,7 +1155,7 @@
             <div class="arrange-header">
                 <div>
                     <h2>ترتيب إشارات الكتاب</h2>
-                    <p>اسحب الإشارة إلى المكان المناسب أو استخدم أزرار التقديم والتأخير، ثم اضغط «حفظ الترتيب». الحفظ فوري على هذا الجهاز، ولنشره لكل الزوار نزّل ملف book_order.js وضعه بجانب index.html ثم ارفعه إلى GitHub.</p>
+                    <p>اسحب الإشارة، أو اكتب رقمها الجديد مباشرة في المربع الأزرق ثم اضغط Enter، أو استخدم أزرار التقديم والتأخير، ثم اضغط «حفظ الترتيب». الحفظ فوري على هذا الجهاز، ولنشره لكل الزوار نزّل ملف book_order.js وضعه بجانب index.html ثم ارفعه إلى GitHub.</p>
                 </div>
                 <button type="button" class="arrange-close" id="arrange-close" aria-label="إغلاق">✕</button>
             </div>
@@ -1089,6 +1172,11 @@
             <div class="arrange-status">
                 <span id="arrange-count"></span>
                 <span id="arrange-state" class="saved"></span>
+                <span class="arrange-jump-wrap">
+                    <label for="arrange-jump">اذهب إلى رقم:</label>
+                    <input class="arrange-jump-input" id="arrange-jump" type="number" min="1" inputmode="numeric" placeholder="رقم">
+                    <button type="button" class="arrange-jump-btn" id="arrange-jump-btn">انتقال</button>
+                </span>
             </div>
             <div class="arrange-grid" id="arrange-grid"></div>
         </div>
@@ -1424,6 +1512,8 @@
         const arrangeImportBtn = document.getElementById('arrange-import-btn');
         const arrangeImportFile = document.getElementById('arrange-import-file');
         const arrangeToast = document.getElementById('arrange-toast');
+        const arrangeJump = document.getElementById('arrange-jump');
+        const arrangeJumpBtn = document.getElementById('arrange-jump-btn');
 
         // تحميل مسبق للهيدر والفوتر والأيقونات وأول صور للسرعة
         new Image().src = "assets/header.png";
@@ -1550,7 +1640,7 @@
                 card.dataset.file = file;
                 card.dataset.index = String(index);
                 card.innerHTML =
-                    `<span class="arrange-index">${index + 1}</span>` +
+                    `<input class="arrange-index-input" type="number" min="1" max="${arrangeDraftOrder.length}" value="${index + 1}" inputmode="numeric" draggable="false" aria-label="رقم ترتيب ${escapeArrangeHtml(sign.code)}" title="اكتب رقم الترتيب الجديد ثم اضغط Enter">` +
                     `<div class="arrange-thumb"><img loading="lazy" src="${sign.file}" alt="${escapeArrangeHtml(sign.code)}"></div>` +
                     `<div class="arrange-code">${escapeArrangeHtml(sign.code)}</div>` +
                     `<div class="arrange-name">${escapeArrangeHtml(sign.ar)}</div>` +
@@ -1583,11 +1673,66 @@
             renderArrangeGrid();
         }
 
+        function applyArrangeNumberInput(input) {
+            if (!arrangeDraftOrder || !input || input.dataset.moving === '1') return;
+            const card = input.closest('.arrange-card');
+            if (!card) return;
+            const fromIndex = Number(card.dataset.index);
+            const targetNumber = parseInt(input.value, 10);
+            const total = arrangeDraftOrder.length;
+
+            if (!Number.isFinite(targetNumber) || targetNumber < 1 || targetNumber > total) {
+                input.value = String(fromIndex + 1);
+                showArrangeToast(`اكتب رقماً صحيحاً بين 1 و ${total}`);
+                try { input.select(); } catch (e) {}
+                return;
+            }
+
+            const toIndex = targetNumber - 1;
+            if (toIndex === fromIndex) {
+                input.value = String(fromIndex + 1);
+                return;
+            }
+
+            input.dataset.moving = '1';
+            const sign = BOOK_SIGNS.find(s => s.file === arrangeDraftOrder[fromIndex]);
+            moveArrangeItem(fromIndex, toIndex);
+            showArrangeToast(`تم نقل ${sign ? sign.code : 'الإشارة'} إلى الرقم ${targetNumber}`);
+        }
+
+        function jumpToArrangeNumber() {
+            if (!arrangeDraftOrder) return;
+            const total = arrangeDraftOrder.length;
+            const num = parseInt(arrangeJump.value, 10);
+            if (!Number.isFinite(num) || num < 1 || num > total) {
+                showArrangeToast(`اكتب رقماً صحيحاً بين 1 و ${total}`);
+                try { arrangeJump.select(); } catch (e) {}
+                return;
+            }
+            if (arrangeFilter.trim() !== '') {
+                arrangeFilter = '';
+                arrangeSearch.value = '';
+                renderArrangeGrid();
+            }
+            const card = arrangeGrid.querySelector(`.arrange-card[data-index="${num - 1}"]`);
+            if (!card) return;
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('arrange-highlight');
+            setTimeout(() => card.classList.remove('arrange-highlight'), 2200);
+            const input = card.querySelector('.arrange-index-input');
+            if (input) {
+                setTimeout(() => {
+                    try { input.focus(); input.select(); } catch (e) {}
+                }, 420);
+            }
+        }
+
         function openArrangeOverlay() {
             if (currentCategory !== 'book') return;
             arrangeDraftOrder = BOOK_SIGNS.map(s => s.file);
             arrangeFilter = '';
             arrangeSearch.value = '';
+            arrangeJump.value = '';
             arrangeDraggedFile = null;
             refreshArrangeDirty();
             renderArrangeGrid();
@@ -1699,7 +1844,39 @@
             moveArrangeItem(index, index + direction);
         });
 
+        arrangeGrid.addEventListener('focusin', (e) => {
+            const input = e.target.closest('.arrange-index-input');
+            if (input) {
+                try { input.select(); } catch (err) {}
+            }
+        });
+
+        arrangeGrid.addEventListener('keydown', (e) => {
+            const input = e.target.closest('.arrange-index-input');
+            if (!input) return;
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                e.stopPropagation();
+                applyArrangeNumberInput(input);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                const card = input.closest('.arrange-card');
+                if (card) input.value = String(Number(card.dataset.index) + 1);
+                input.blur();
+            }
+        });
+
+        arrangeGrid.addEventListener('change', (e) => {
+            const input = e.target.closest('.arrange-index-input');
+            if (input) applyArrangeNumberInput(input);
+        });
+
         arrangeGrid.addEventListener('dragstart', (e) => {
+            if (e.target.closest('.arrange-index-input')) {
+                e.preventDefault();
+                return;
+            }
             const card = e.target.closest('.arrange-card');
             if (!card) return;
             arrangeDraggedFile = card.dataset.file;
@@ -1770,6 +1947,15 @@
         });
 
         arrangeExport.addEventListener('click', downloadArrangeOrder);
+
+        arrangeJumpBtn.addEventListener('click', jumpToArrangeNumber);
+        arrangeJump.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                e.stopPropagation();
+                jumpToArrangeNumber();
+            }
+        });
 
         arrangeImportBtn.addEventListener('click', () => arrangeImportFile.click());
         arrangeImportFile.addEventListener('change', () => {
