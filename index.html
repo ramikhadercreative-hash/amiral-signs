@@ -528,6 +528,390 @@
                 font-size: 11px; 
             }
         }
+
+        /* ---------------- زر ترتيب إشارات الكتاب ---------------- */
+        .btn-arrange-book {
+            position: fixed;
+            bottom: 22px;
+            right: 18px;
+            z-index: 46;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 1.5px solid #003399;
+            background: #ffffff;
+            color: #003399;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 51, 153, 0.18);
+            transition: all 0.25s ease;
+        }
+        .btn-arrange-book svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+        .btn-arrange-book:hover,
+        .btn-arrange-book:focus-visible {
+            background: #003399;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(0, 51, 153, 0.28);
+        }
+
+        /* ---------------- نافذة ترتيب إشارات الكتاب ---------------- */
+        .arrange-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .arrange-overlay.open {
+            display: flex;
+        }
+        .arrange-dialog {
+            width: min(1180px, 100%);
+            height: min(92dvh, 900px);
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            direction: rtl;
+        }
+        .arrange-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #003399, #1d4ed8);
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .arrange-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .arrange-header p {
+            font-size: 12.5px;
+            opacity: 0.92;
+            line-height: 1.55;
+        }
+        .arrange-close {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+        .arrange-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .arrange-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+            flex-shrink: 0;
+        }
+        .arrange-search {
+            flex: 1 1 220px;
+            min-width: 180px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 14px;
+            color: #0f172a;
+            background: #ffffff;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .arrange-search:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .arrange-toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .arrange-btn {
+            padding: 9px 14px;
+            border-radius: 11px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .arrange-btn:hover {
+            border-color: #94a3b8;
+            background: #f1f5f9;
+        }
+        .arrange-btn.primary {
+            background: #003399;
+            border-color: #003399;
+            color: #ffffff;
+        }
+        .arrange-btn.primary:hover {
+            background: #002a80;
+            border-color: #002a80;
+        }
+        .arrange-btn.danger-soft {
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+        .arrange-btn.danger-soft:hover {
+            background: #fef2f2;
+        }
+        .arrange-status {
+            padding: 8px 18px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            background: #fffbeb;
+            border-bottom: 1px solid #fde68a;
+            flex-shrink: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            align-items: center;
+        }
+        .arrange-status .dirty {
+            color: #b45309;
+        }
+        .arrange-status .saved {
+            color: #15803d;
+        }
+        .arrange-grid {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            background: #f1f5f9;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 12px;
+            align-content: start;
+            user-select: none;
+            -webkit-user-select: none;
+            scrollbar-width: thin;
+        }
+        .arrange-card {
+            position: relative;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 10px 10px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: grab;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            touch-action: pan-y;
+        }
+        .arrange-card:active {
+            cursor: grabbing;
+        }
+        .arrange-card:hover {
+            border-color: #93c5fd;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+        .arrange-card.dragging {
+            opacity: 0.45;
+        }
+        .arrange-card.drag-over {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            transform: scale(1.02);
+        }
+        .arrange-index {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            min-width: 26px;
+            height: 26px;
+            padding: 0 6px;
+            border-radius: 10px;
+            background: #003399;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        .arrange-thumb {
+            width: 100%;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .arrange-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            display: block;
+        }
+        .arrange-code {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            text-align: center;
+            direction: ltr;
+        }
+        .arrange-name {
+            font-size: 11px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.4;
+            min-height: 30px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .arrange-card-actions {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            margin-top: 2px;
+        }
+        .arrange-move {
+            flex: 1;
+            padding: 5px 4px;
+            border-radius: 9px;
+            border: 1px solid #dbe3ee;
+            background: #f8fafc;
+            color: #334155;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .arrange-move:hover:not(:disabled) {
+            background: #003399;
+            border-color: #003399;
+            color: #ffffff;
+        }
+        .arrange-move:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+        .arrange-toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            z-index: 150;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            max-width: 90vw;
+            text-align: center;
+        }
+        .arrange-toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 768px) {
+            .btn-arrange-book {
+                bottom: 12px;
+                right: 10px;
+                padding: 8px 13px;
+                font-size: 11px;
+            }
+            .arrange-overlay {
+                padding: 8px;
+            }
+            .arrange-dialog {
+                height: 95dvh;
+                border-radius: 16px;
+            }
+            .arrange-header {
+                padding: 12px 14px;
+            }
+            .arrange-header h2 {
+                font-size: 16px;
+            }
+            .arrange-header p {
+                font-size: 11px;
+            }
+            .arrange-toolbar {
+                padding: 10px 12px;
+            }
+            .arrange-grid {
+                padding: 10px;
+                grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+                gap: 8px;
+            }
+            .arrange-thumb {
+                height: 72px;
+            }
+            .arrange-name {
+                font-size: 10px;
+                min-height: 26px;
+            }
+            .arrange-code {
+                font-size: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            .btn-arrange-book {
+                width: 42px;
+                height: 42px;
+                padding: 0;
+                justify-content: center;
+            }
+            .btn-arrange-book .arrange-label {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -670,11 +1054,54 @@
 
     </main>
 
+    <!-- زر فتح أداة ترتيب إشارات الكتاب -->
+    <button class="btn-arrange-book" id="btn-arrange-book" type="button" aria-label="ترتيب إشارات الكتاب">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="14" y2="12"></line>
+            <line x1="4" y1="18" x2="9" y2="18"></line>
+            <polyline points="17 15 20 18 17 21"></polyline>
+            <line x1="20" y1="10" x2="20" y2="18"></line>
+        </svg>
+        <span class="arrange-label">ترتيب الإشارات</span>
+    </button>
+
+    <!-- نافذة ترتيب إشارات الكتاب -->
+    <div class="arrange-overlay" id="arrange-overlay" aria-hidden="true">
+        <div class="arrange-dialog" role="dialog" aria-modal="true" aria-label="ترتيب إشارات الكتاب">
+            <div class="arrange-header">
+                <div>
+                    <h2>ترتيب إشارات الكتاب</h2>
+                    <p>اسحب الإشارة إلى المكان المناسب أو استخدم أزرار التقديم والتأخير، ثم اضغط «حفظ الترتيب». الحفظ فوري على هذا الجهاز، ولنشره لكل الزوار نزّل ملف book_order.js وضعه بجانب index.html ثم ارفعه إلى GitHub.</p>
+                </div>
+                <button type="button" class="arrange-close" id="arrange-close" aria-label="إغلاق">✕</button>
+            </div>
+            <div class="arrange-toolbar">
+                <input type="search" class="arrange-search" id="arrange-search" placeholder="ابحث برمز الإشارة أو اسمها بالعربية أو الفرنسية...">
+                <div class="arrange-toolbar-actions">
+                    <button type="button" class="arrange-btn danger-soft" id="arrange-reset">إعادة الترتيب الافتراضي</button>
+                    <button type="button" class="arrange-btn" id="arrange-export">تنزيل book_order.js</button>
+                    <button type="button" class="arrange-btn" id="arrange-import-btn">استيراد ترتيب</button>
+                    <input type="file" id="arrange-import-file" accept=".js,.json,application/json,text/javascript" hidden>
+                    <button type="button" class="arrange-btn primary" id="arrange-save">حفظ الترتيب</button>
+                </div>
+            </div>
+            <div class="arrange-status">
+                <span id="arrange-count"></span>
+                <span id="arrange-state" class="saved"></span>
+            </div>
+            <div class="arrange-grid" id="arrange-grid"></div>
+        </div>
+    </div>
+    <div class="arrange-toast" id="arrange-toast" role="status" aria-live="polite"></div>
+
     <!-- تذييل الصفحة -->
     <footer class="site-footer" id="site-footer">
         <img src="assets/footer.png" alt="Footer - AMIRAL">
     </footer>
 
+    <!-- ترتيب إشارات الكتاب الافتراضي (يمكن استبداله بملف مُصدَّر من أداة الترتيب) -->
+    <script src="book_order.js"></script>
     <script>
         // إشارات الكتاب الفرنسي (كل إشارة لوحدها: رمز + ملفها + معناها)
         const BOOK_SIGNS = [
@@ -891,6 +1318,56 @@
     {code:"C12", file:"assets_book/200.svg", ar:"اتجاه إجباري للمرور", fr:"Sens de circulation obligatoire"},
         ];
 
+        // ================= ترتيب إشارات الكتاب =================
+        const BOOK_ORDER_STORAGE_KEY = 'amiral_book_order_v1';
+
+        // يعيد ترتيباً كاملاً: يحافظ على الترتيب المطلوب ثم يضيف أي إشارة جديدة في الآخر
+        function normalizeBookOrder(order) {
+            const allFiles = BOOK_SIGNS.map(s => s.file);
+            const known = new Set(allFiles);
+            const result = [];
+            const seen = new Set();
+            if (Array.isArray(order)) {
+                order.forEach(file => {
+                    if (typeof file === 'string' && known.has(file) && !seen.has(file)) {
+                        result.push(file);
+                        seen.add(file);
+                    }
+                });
+            }
+            allFiles.forEach(file => {
+                if (!seen.has(file)) result.push(file);
+            });
+            return result;
+        }
+
+        // يطبّق الترتيب على مصفوفة BOOK_SIGNS نفسها
+        function applyOrderToBookSigns(order) {
+            if (!Array.isArray(order) || !order.length) return;
+            const normalized = normalizeBookOrder(order);
+            const byFile = new Map(BOOK_SIGNS.map(s => [s.file, s]));
+            const orderedSigns = normalized.map(file => byFile.get(file)).filter(Boolean);
+            BOOK_SIGNS.length = 0;
+            orderedSigns.forEach(sign => BOOK_SIGNS.push(sign));
+        }
+
+        // 1) الترتيب الافتراضي القادم من book_order.js (إن وجد)
+        if (Array.isArray(window.BOOK_ORDER)) {
+            applyOrderToBookSigns(window.BOOK_ORDER);
+        }
+        const DEFAULT_BOOK_ORDER = BOOK_SIGNS.map(s => s.file);
+
+        // 2) الترتيب المحفوظ على هذا الجهاز (له الأولوية)
+        try {
+            const savedRaw = localStorage.getItem(BOOK_ORDER_STORAGE_KEY);
+            if (savedRaw) {
+                const savedParsed = JSON.parse(savedRaw);
+                if (Array.isArray(savedParsed)) applyOrderToBookSigns(savedParsed);
+            }
+        } catch (e) {
+            // تجاهل أي خطأ في التخزين المحلي (وضع التصفح الخاص مثلاً)
+        }
+
         // مجموعات الصور للأقسام الأربعة
         const collections = {
             signs: Array.from({ length: 20 }, (_, i) => `assets/${i + 1}.jpg`),
@@ -933,6 +1410,20 @@
         const imgCurrent = document.getElementById('img-current');
         const layerIncoming = document.getElementById('layer-incoming');
         const imgIncoming = document.getElementById('img-incoming');
+        const btnArrangeBook = document.getElementById('btn-arrange-book');
+        const arrangeOverlay = document.getElementById('arrange-overlay');
+        const arrangeDialog = arrangeOverlay.querySelector('.arrange-dialog');
+        const arrangeClose = document.getElementById('arrange-close');
+        const arrangeSearch = document.getElementById('arrange-search');
+        const arrangeGrid = document.getElementById('arrange-grid');
+        const arrangeCount = document.getElementById('arrange-count');
+        const arrangeState = document.getElementById('arrange-state');
+        const arrangeSave = document.getElementById('arrange-save');
+        const arrangeReset = document.getElementById('arrange-reset');
+        const arrangeExport = document.getElementById('arrange-export');
+        const arrangeImportBtn = document.getElementById('arrange-import-btn');
+        const arrangeImportFile = document.getElementById('arrange-import-file');
+        const arrangeToast = document.getElementById('arrange-toast');
 
         // تحميل مسبق للهيدر والفوتر والأيقونات وأول صور للسرعة
         new Image().src = "assets/header.png";
@@ -973,6 +1464,7 @@
             carousel.classList.add('active');
             carousel.classList.toggle('book-mode', categoryKey === 'book');
             btnBackHome.style.display = 'flex';
+            btnArrangeBook.style.display = categoryKey === 'book' ? 'flex' : 'none';
 
             window.location.hash = categoryKey;
         }
@@ -986,8 +1478,318 @@
             carousel.classList.remove('active');
             carousel.classList.remove('book-mode');
             btnBackHome.style.display = 'none';
+            btnArrangeBook.style.display = 'none';
+            closeArrangeOverlay();
             selectionScreen.classList.remove('hidden');
         }
+
+        // ================= أداة الترتيب المرئي لإشارات الكتاب =================
+        let arrangeDraftOrder = null;
+        let arrangeDraggedFile = null;
+        let arrangeFilter = '';
+        let arrangeDirty = false;
+        let arrangeToastTimer = null;
+        let arrangeSearchTimer = null;
+
+        function escapeArrangeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function currentBookOrderSignature() {
+            return BOOK_SIGNS.map(s => s.file).join('|');
+        }
+
+        function refreshArrangeDirty() {
+            arrangeDirty = !!arrangeDraftOrder && arrangeDraftOrder.join('|') !== currentBookOrderSignature();
+        }
+
+        function showArrangeToast(message) {
+            arrangeToast.textContent = message;
+            arrangeToast.classList.add('show');
+            clearTimeout(arrangeToastTimer);
+            arrangeToastTimer = setTimeout(() => {
+                arrangeToast.classList.remove('show');
+            }, 2800);
+        }
+
+        function updateArrangeStatus() {
+            if (!arrangeDraftOrder) return;
+            const total = arrangeDraftOrder.length;
+            const visible = arrangeGrid.querySelectorAll('.arrange-card').length;
+            const hasFilter = arrangeFilter.trim() !== '';
+            arrangeCount.textContent = hasFilter
+                ? `المعروض: ${visible} من ${total} إشارة`
+                : `عدد الإشارات: ${total}`;
+            arrangeState.textContent = arrangeDirty
+                ? '● تغييرات غير محفوظة — اضغط حفظ الترتيب'
+                : '✓ الترتيب الحالي محفوظ';
+            arrangeState.className = arrangeDirty ? 'dirty' : 'saved';
+        }
+
+        function renderArrangeGrid() {
+            if (!arrangeDraftOrder) return;
+            const byFile = new Map(BOOK_SIGNS.map(s => [s.file, s]));
+            const query = arrangeFilter.trim().toLowerCase();
+            const fragment = document.createDocumentFragment();
+
+            arrangeDraftOrder.forEach((file, index) => {
+                const sign = byFile.get(file);
+                if (!sign) return;
+                const haystack = `${sign.code} ${sign.ar} ${sign.fr}`.toLowerCase();
+                if (query && !haystack.includes(query)) return;
+
+                const card = document.createElement('div');
+                card.className = 'arrange-card';
+                card.draggable = true;
+                card.dataset.file = file;
+                card.dataset.index = String(index);
+                card.innerHTML =
+                    `<span class="arrange-index">${index + 1}</span>` +
+                    `<div class="arrange-thumb"><img loading="lazy" src="${sign.file}" alt="${escapeArrangeHtml(sign.code)}"></div>` +
+                    `<div class="arrange-code">${escapeArrangeHtml(sign.code)}</div>` +
+                    `<div class="arrange-name">${escapeArrangeHtml(sign.ar)}</div>` +
+                    `<div class="arrange-card-actions">` +
+                    `<button type="button" class="arrange-move" data-move="-1" ${index === 0 ? 'disabled' : ''} title="تقديم">▲ تقديم</button>` +
+                    `<button type="button" class="arrange-move" data-move="1" ${index === arrangeDraftOrder.length - 1 ? 'disabled' : ''} title="تأخير">▼ تأخير</button>` +
+                    `</div>`;
+                fragment.appendChild(card);
+            });
+
+            arrangeGrid.innerHTML = '';
+            arrangeGrid.appendChild(fragment);
+
+            if (!arrangeGrid.querySelector('.arrange-card')) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'grid-column:1/-1;text-align:center;padding:34px 10px;color:#64748b;font-weight:700';
+                empty.textContent = 'لا توجد إشارات مطابقة للبحث';
+                arrangeGrid.appendChild(empty);
+            }
+            updateArrangeStatus();
+        }
+
+        function moveArrangeItem(fromIndex, toIndex) {
+            if (!arrangeDraftOrder) return;
+            if (fromIndex < 0 || fromIndex >= arrangeDraftOrder.length) return;
+            if (toIndex < 0 || toIndex >= arrangeDraftOrder.length || fromIndex === toIndex) return;
+            const [moved] = arrangeDraftOrder.splice(fromIndex, 1);
+            arrangeDraftOrder.splice(toIndex, 0, moved);
+            refreshArrangeDirty();
+            renderArrangeGrid();
+        }
+
+        function openArrangeOverlay() {
+            if (currentCategory !== 'book') return;
+            arrangeDraftOrder = BOOK_SIGNS.map(s => s.file);
+            arrangeFilter = '';
+            arrangeSearch.value = '';
+            arrangeDraggedFile = null;
+            refreshArrangeDirty();
+            renderArrangeGrid();
+            arrangeOverlay.classList.add('open');
+            arrangeOverlay.setAttribute('aria-hidden', 'false');
+            setTimeout(() => {
+                try { arrangeSearch.focus(); } catch (e) {}
+            }, 80);
+        }
+
+        function closeArrangeOverlay() {
+            arrangeOverlay.classList.remove('open');
+            arrangeOverlay.setAttribute('aria-hidden', 'true');
+            arrangeDraggedFile = null;
+            arrangeGrid.querySelectorAll('.dragging, .drag-over').forEach(el => {
+                el.classList.remove('dragging', 'drag-over');
+            });
+        }
+
+        function saveArrangeOrder() {
+            if (!arrangeDraftOrder) return;
+            const order = normalizeBookOrder(arrangeDraftOrder);
+            const activeFile = (currentCategory === 'book' && images[currentIndex]) ? images[currentIndex] : null;
+
+            try {
+                localStorage.setItem(BOOK_ORDER_STORAGE_KEY, JSON.stringify(order));
+            } catch (e) {
+                showArrangeToast('تم تطبيق الترتيب، لكن تعذّر حفظه على هذا الجهاز');
+            }
+
+            applyOrderToBookSigns(order);
+            collections.book = BOOK_SIGNS.map(s => s.file);
+
+            if (currentCategory === 'book') {
+                images = collections.book;
+                const newIndex = activeFile ? images.indexOf(activeFile) : -1;
+                currentIndex = newIndex >= 0 ? newIndex : 0;
+                const label = getSlideLabel('book', currentIndex);
+                imgCurrent.src = images[currentIndex];
+                imgCurrent.alt = `${categoryTitles.book} - ${label}`;
+                document.title = `${categoryTitles.book} - ${label}`;
+                layerIncoming.style.opacity = '0';
+            }
+
+            arrangeDraftOrder = order.slice();
+            refreshArrangeDirty();
+            renderArrangeGrid();
+            closeArrangeOverlay();
+            showArrangeToast('تم حفظ الترتيب بنجاح ✓');
+        }
+
+        function parseArrangeOrderText(text) {
+            if (!text) return null;
+            try {
+                const direct = JSON.parse(text);
+                if (Array.isArray(direct)) return direct;
+                if (direct && Array.isArray(direct.order)) return direct.order;
+            } catch (e) {}
+            const match = text.match(/\[[\s\S]*\]/);
+            if (match) {
+                try {
+                    const arr = JSON.parse(match[0]);
+                    if (Array.isArray(arr)) return arr;
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        function downloadArrangeOrder() {
+            if (!arrangeDraftOrder) return;
+            const order = normalizeBookOrder(arrangeDraftOrder);
+            const content =
+                '// AMIRAL - ترتيب إشارات الكتاب\n' +
+                '// استبدل هذا الملف بالملف المُصدَّر من أداة الترتيب داخل الموقع، ثم ارفعه مع الموقع.\n' +
+                'window.BOOK_ORDER = ' + JSON.stringify(order, null, 2) + ';\n';
+            const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'book_order.js';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showArrangeToast('تم تنزيل book_order.js — ضعه بجانب index.html ثم ارفعه إلى GitHub');
+        }
+
+        btnArrangeBook.addEventListener('click', openArrangeOverlay);
+        arrangeClose.addEventListener('click', closeArrangeOverlay);
+        arrangeOverlay.addEventListener('click', (e) => {
+            if (e.target === arrangeOverlay) closeArrangeOverlay();
+        });
+
+        arrangeSearch.addEventListener('input', () => {
+            clearTimeout(arrangeSearchTimer);
+            arrangeSearchTimer = setTimeout(() => {
+                arrangeFilter = arrangeSearch.value;
+                renderArrangeGrid();
+            }, 120);
+        });
+
+        arrangeGrid.addEventListener('click', (e) => {
+            const moveBtn = e.target.closest('.arrange-move');
+            if (!moveBtn) return;
+            const card = moveBtn.closest('.arrange-card');
+            if (!card) return;
+            const index = Number(card.dataset.index);
+            const direction = Number(moveBtn.dataset.move);
+            moveArrangeItem(index, index + direction);
+        });
+
+        arrangeGrid.addEventListener('dragstart', (e) => {
+            const card = e.target.closest('.arrange-card');
+            if (!card) return;
+            arrangeDraggedFile = card.dataset.file;
+            card.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', arrangeDraggedFile); } catch (err) {}
+        });
+
+        arrangeGrid.addEventListener('dragend', () => {
+            arrangeGrid.querySelectorAll('.dragging, .drag-over').forEach(el => {
+                el.classList.remove('dragging', 'drag-over');
+            });
+            arrangeDraggedFile = null;
+        });
+
+        arrangeGrid.addEventListener('dragover', (e) => {
+            if (!arrangeDraggedFile) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const card = e.target.closest('.arrange-card');
+            arrangeGrid.querySelectorAll('.drag-over').forEach(el => {
+                if (el !== card) el.classList.remove('drag-over');
+            });
+            if (card && card.dataset.file !== arrangeDraggedFile) {
+                card.classList.add('drag-over');
+            }
+        });
+
+        arrangeGrid.addEventListener('dragleave', (e) => {
+            const card = e.target.closest('.arrange-card');
+            if (card) card.classList.remove('drag-over');
+        });
+
+        arrangeGrid.addEventListener('drop', (e) => {
+            if (!arrangeDraggedFile || !arrangeDraftOrder) return;
+            e.preventDefault();
+            const card = e.target.closest('.arrange-card');
+            const fromIndex = arrangeDraftOrder.indexOf(arrangeDraggedFile);
+            let insertAt = arrangeDraftOrder.length;
+
+            if (card) {
+                const targetIndex = arrangeDraftOrder.indexOf(card.dataset.file);
+                const rect = card.getBoundingClientRect();
+                const beforeTarget = e.clientX > rect.left + rect.width / 2; // في RTL: النصف الأيمن يعني قبل الهدف
+                insertAt = beforeTarget ? targetIndex : targetIndex + 1;
+            }
+
+            if (fromIndex >= 0) {
+                if (fromIndex < insertAt) insertAt--;
+                if (insertAt !== fromIndex) {
+                    const [moved] = arrangeDraftOrder.splice(fromIndex, 1);
+                    arrangeDraftOrder.splice(insertAt, 0, moved);
+                    refreshArrangeDirty();
+                }
+            }
+
+            arrangeDraggedFile = null;
+            renderArrangeGrid();
+        });
+
+        arrangeSave.addEventListener('click', saveArrangeOrder);
+
+        arrangeReset.addEventListener('click', () => {
+            arrangeDraftOrder = normalizeBookOrder(DEFAULT_BOOK_ORDER);
+            refreshArrangeDirty();
+            renderArrangeGrid();
+            showArrangeToast('تمت إعادة الترتيب الافتراضي — اضغط «حفظ الترتيب» لتثبيته');
+        });
+
+        arrangeExport.addEventListener('click', downloadArrangeOrder);
+
+        arrangeImportBtn.addEventListener('click', () => arrangeImportFile.click());
+        arrangeImportFile.addEventListener('change', () => {
+            const file = arrangeImportFile.files && arrangeImportFile.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const parsed = parseArrangeOrderText(String(reader.result || ''));
+                if (!parsed) {
+                    showArrangeToast('تعذّر قراءة ملف الترتيب');
+                    return;
+                }
+                arrangeDraftOrder = normalizeBookOrder(parsed);
+                refreshArrangeDirty();
+                renderArrangeGrid();
+                showArrangeToast('تم استيراد الترتيب — اضغط «حفظ الترتيب» لتطبيقه');
+            };
+            reader.readAsText(file, 'utf-8');
+            arrangeImportFile.value = '';
+        });
 
         // أحداث النقر للبطاقات والعودة
         cardSigns.addEventListener('click', () => selectCategory('signs'));
@@ -1144,6 +1946,7 @@
         // التمرير بعجلة الفأرة والتراك باد
         let wheelCooldown = false;
         window.addEventListener('wheel', (e) => {
+            if (arrangeOverlay.classList.contains('open')) return;
             if (!currentCategory || wheelCooldown || isAnimating) return;
             if (Math.abs(e.deltaY) > 15 || Math.abs(e.deltaX) > 15) {
                 wheelCooldown = true;
@@ -1159,6 +1962,14 @@
 
         // لوحة المفاتيح وريموت التلفاز الذكي
         window.addEventListener('keydown', (e) => {
+            // إذا كانت نافذة ترتيب الإشارات مفتوحة
+            if (arrangeOverlay.classList.contains('open')) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeArrangeOverlay();
+                }
+                return;
+            }
             // إذا كنا في شاشة الاختيار
             if (!currentCategory) {
                 const focusedIdx = selectionCards.indexOf(document.activeElement);
